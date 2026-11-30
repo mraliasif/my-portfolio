@@ -106,7 +106,7 @@ export const projects: Project[] = [
       { value: "XLSX", label: "One-Click Reports" },
       { value: "Email", label: "Watchlist Alerts" },
     ],
-    href: "https://psx-indicators.vercel.app",
+    href: "https://indicators.alirazaasif.site/",
     wide: true,
   },
   {

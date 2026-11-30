@@ -94,7 +94,7 @@ export default function Hero() {
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
           <a
-            href="https://psx-indicators.vercel.app"
+            href="https://indicators.alirazaasif.site"
             target="_blank"
             rel="noopener noreferrer"
             className="pill-primary px-8!"
