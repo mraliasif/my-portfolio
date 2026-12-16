@@ -9,7 +9,7 @@ interface SectionHeaderProps {
   className?: string;
 }
 
-/** Numbered eyebrow over a hairline, then the serif section headline. */
+/** Numbered eyebrow over a hairline, then the section headline. */
 export default function SectionHeader({
   index,
   label,

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- obsidian tile with a signal-green serif monogram -->
+  <!-- obsidian tile with a signal-green monogram -->
   <rect width="64" height="64" rx="14" fill="#0A0B0D" />
-  <text x="32" y="43" font-family="'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif"
-    font-size="32" font-style="italic" fill="#3DDC97" text-anchor="middle">AR</text>
+  <text x="32" y="43" font-family="'Bricolage Grotesque', 'Poppins', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+    font-size="29" font-weight="700" letter-spacing="-1" fill="#3DDC97" text-anchor="middle">AR</text>
 </svg>

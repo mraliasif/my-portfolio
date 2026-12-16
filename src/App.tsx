@@ -9,8 +9,11 @@ import Projects from "./components/Projects";
 import ScrollProgress from "./components/ScrollProgress";
 import Skills from "./components/Skills";
 import Stats from "./components/Stats";
+import { useSpotlight } from "./lib/spotlight";
 
 export default function App() {
+  useSpotlight();
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-obsidian text-ink">

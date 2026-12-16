@@ -38,7 +38,7 @@ export default function Skills() {
                   <motion.li
                     variants={slideIn}
                     key={skill}
-                    className="border-b border-line py-3 text-[0.925rem] leading-snug text-ink-2 transition-colors duration-300 last:border-b-0 hover:text-accent"
+                    className="relative border-b border-line py-3 text-[0.925rem] leading-snug text-ink-2 transition-[color,padding] duration-300 ease-out before:absolute before:left-0 before:top-1/2 before:h-px before:w-2.5 before:origin-left before:scale-x-0 before:bg-accent before:transition-transform before:duration-300 before:ease-out last:border-b-0 hover:pl-4.5 hover:text-accent hover:before:scale-x-100"
                   >
                     {skill}
                   </motion.li>

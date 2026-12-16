@@ -14,7 +14,6 @@ export const profile = {
   role: "Finance Student · Equity Research · CFA Level I Candidate",
   intro:
     "Accounting and finance student at IBA Karachi and CFA Level I candidate. I write long-form equity research, build valuation models, and run PSX Indicators, a market intelligence workspace for Pakistan's markets.",
-  location: "Karachi, Pakistan",
   phone: "+92-311-7023800",
   phoneHref: "tel:+923117023800",
   email: "letscontactali@gmail.com",

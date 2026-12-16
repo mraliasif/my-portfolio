@@ -3,6 +3,7 @@
      across the home page and all four books
    - a reading-progress line at the top of the page
    - entry animations (switched off when the reader prefers reduced motion)
+   - a cursor spotlight on the book and topic cards
    Loaded in <head> so the saved theme applies before the page first paints. */
 (function () {
   "use strict";
@@ -62,6 +63,32 @@
   window.addEventListener("storage", function (event) {
     if (event.key === KEY) apply(saved() || "dark");
   });
+
+  /* ---------- cursor spotlight on cards (mouse and pen only) ---------- */
+  if (
+    window.matchMedia &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  ) {
+    var spotFrame = 0;
+    var spotEvent = null;
+    document.addEventListener(
+      "pointermove",
+      function (event) {
+        spotEvent = event;
+        if (spotFrame) return;
+        spotFrame = window.requestAnimationFrame(function () {
+          spotFrame = 0;
+          var target = spotEvent && spotEvent.target;
+          var card = target && target.closest && target.closest(".book, .tcard");
+          if (!card) return;
+          var box = card.getBoundingClientRect();
+          card.style.setProperty("--mx", spotEvent.clientX - box.left + "px");
+          card.style.setProperty("--my", spotEvent.clientY - box.top + "px");
+        });
+      },
+      { passive: true }
+    );
+  }
 
   function ready(fn) {
     if (document.readyState === "loading") {

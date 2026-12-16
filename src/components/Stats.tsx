@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { stats } from "../data/content";
-import { fadeUp, inView, stagger } from "../lib/motion";
+import { drawLine, fadeUp, inView, stagger } from "../lib/motion";
 import CountUp from "./CountUp";
 
 export default function Stats() {
@@ -30,6 +30,12 @@ export default function Stats() {
                 prefix={stat.prefix}
                 suffix={stat.suffix}
                 decimals={stat.decimals ?? 0}
+              />
+              {/* accent tick that draws in under each figure */}
+              <motion.span
+                variants={drawLine}
+                className="mt-5 block h-px w-10 origin-left bg-accent"
+                aria-hidden
               />
             </dd>
           </motion.div>

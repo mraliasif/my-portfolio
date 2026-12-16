@@ -31,11 +31,11 @@ export default function About() {
             initial="hidden"
             whileInView="show"
             viewport={inView}
-            className="card p-7 sm:p-10"
+            className="card spot p-7 sm:p-10"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="eyebrow">Education</span>
-              <span className="rounded-full bg-accent-soft px-3 py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-accent">
+              <span className="rounded-full bg-accent-soft px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-accent">
                 {education.designation}
               </span>
             </div>

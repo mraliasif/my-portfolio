@@ -4,7 +4,7 @@ import { projects, type Project } from "../data/content";
 import { ease, fadeUp, inView, slideIn, stagger } from "../lib/motion";
 import SectionHeader from "./SectionHeader";
 
-/** Flagship product: full-width obsidian panel, edged and lit by the accent. */
+/** Flagship product: full-width obsidian panel with an accent beam circling its edge. */
 function FeaturedProject({ project }: { project: Project }) {
   return (
     <motion.article
@@ -12,7 +12,7 @@ function FeaturedProject({ project }: { project: Project }) {
       initial="hidden"
       whileInView="show"
       viewport={inView}
-      className="relative overflow-hidden rounded-3xl border border-accent/25 bg-card text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_50px_100px_-60px_color-mix(in_srgb,var(--color-accent)_55%,transparent)]"
+      className="beam spot overflow-hidden rounded-3xl bg-card text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_50px_100px_-60px_color-mix(in_srgb,var(--color-accent)_55%,transparent)]"
     >
       <div className="panel-glow" aria-hidden />
       <div
@@ -29,7 +29,7 @@ function FeaturedProject({ project }: { project: Project }) {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.16em]">
+              <span className="text-[0.625rem] font-semibold uppercase tracking-[0.16em]">
                 Live
               </span>
             </span>
@@ -59,7 +59,7 @@ function FeaturedProject({ project }: { project: Project }) {
                   <dd className="font-display text-xl leading-none sm:text-2xl">
                     {metric.value}
                   </dd>
-                  <dt className="mt-2 font-mono text-[0.625rem] uppercase leading-snug tracking-[0.12em] text-ink-3">
+                  <dt className="mt-2 text-[0.625rem] font-semibold uppercase leading-snug tracking-[0.12em] text-ink-3">
                     {metric.label}
                   </dt>
                 </div>
@@ -76,7 +76,7 @@ function FeaturedProject({ project }: { project: Project }) {
                 key={feature.label}
                 className="grid grid-cols-[2.25rem_1fr] gap-x-2 border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0"
               >
-                <span className="pt-1 font-mono text-[0.6875rem] text-accent">
+                <span className="pt-1 text-[0.6875rem] font-semibold tabular-nums text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -105,7 +105,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       viewport={{ once: true, margin: "0px 0px -60px 0px" }}
       transition={{ duration: 0.8, delay: (index % 2) * 0.1, ease }}
       whileHover={{ y: -5, transition: { duration: 0.35, ease } }}
-      className="card card-hover group relative flex flex-col p-7 sm:p-9"
+      className="card card-hover spot group flex flex-col p-7 sm:p-9"
     >
       <div className="flex items-center justify-between gap-4">
         <span className="eyebrow">{project.tag}</span>
@@ -141,7 +141,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <dd className="font-display text-xl leading-none text-ink sm:text-2xl">
                   {metric.value}
                 </dd>
-                <dt className="mt-2 min-h-[2.4em] font-mono text-[0.625rem] uppercase leading-snug tracking-[0.12em] text-ink-3">
+                <dt className="mt-2 min-h-[2.4em] text-[0.625rem] font-semibold uppercase leading-snug tracking-[0.12em] text-ink-3">
                   {metric.label}
                 </dt>
               </div>

@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
 import { education, profile } from "../data/content";
-import { drawLine, fadeUp, lineReveal, stagger } from "../lib/motion";
+import { fadeUp, lineReveal, stagger } from "../lib/motion";
+import HeroTrace from "./HeroTrace";
 
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="hero-texture" aria-hidden />
+      <HeroTrace />
 
       <motion.div
         variants={stagger(0.11, 0.15)}
@@ -19,16 +21,10 @@ export default function Hero() {
           className="flex flex-wrap items-center gap-x-4 gap-y-2"
         >
           <span className="eyebrow text-accent">{profile.kicker}</span>
-          <motion.span
-            variants={drawLine}
-            className="hidden h-px w-10 origin-left bg-line-strong sm:block"
-            aria-hidden
-          />
-          <span className="eyebrow">{profile.location}</span>
         </motion.div>
 
         {/* each line sits in a clipping mask and rises into place; the padding
-            keeps ascenders and the italic overhang from being cut off */}
+            keeps ascenders and descenders from being cut off */}
         <motion.h1
           variants={stagger(0.14)}
           aria-label={profile.name}

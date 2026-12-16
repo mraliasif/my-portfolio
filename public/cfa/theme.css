@@ -8,7 +8,7 @@
    told apart get quiet steel, sand and mauve tints, so the accent still reads
    as "you are here". Right / wrong / caution keep their own alert colours. */
 
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
 
 :root,
 :root:not([data-theme="light"]) {
@@ -44,13 +44,16 @@
   --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 26px 46px -30px rgba(0, 0, 0, 0.9);
 
-  --display: "Playfair Display", "Iowan Old Style", "Palatino Linotype",
-    Georgia, serif;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Geist", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+  /* Bricolage Grotesque for headlines and figures, Poppins for everything
+     read at length. Only formulas, code and calculator inputs stay
+     monospaced, so their columns still line up. */
+  --sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
-  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
-    Consolas, monospace;
+  --display: "Bricolage Grotesque", "Poppins", ui-sans-serif, system-ui,
+    sans-serif;
+  --serif: var(--sans);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --wash-1: rgba(61, 220, 151, 0.09);
@@ -224,15 +227,15 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- display type: Playfair Display, regular weight ---------- */
+/* ---------- display type: Bricolage Grotesque semibold, set tight ---------- */
 .hero h1,
 .wrap section > h2,
 .book h3,
 .rhead h2,
 .home h2 {
   font-family: var(--display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   font-variant-numeric: lining-nums;
 }
@@ -259,7 +262,7 @@ body {
   line-height: 1.12;
 }
 
-/* small mono labels */
+/* small spaced-out labels */
 .kicker,
 .book .num,
 .sec > h3,
@@ -269,9 +272,9 @@ body {
 .calc h5,
 .resume small,
 .f .lbl {
-  font-family: var(--mono);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.13em;
 }
 .kicker,
 .book .num {
@@ -280,9 +283,9 @@ body {
 
 .mark {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 19px;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
 .mark span {
   font-family: var(--sans);
@@ -292,7 +295,8 @@ body {
 
 .stats b {
   font-family: var(--display);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-size: 27px;
   line-height: 1.15;
   font-variant-numeric: lining-nums;
@@ -488,6 +492,31 @@ body {
   transform: scaleX(1);
 }
 
+/* cursor spotlight: a glow in the card's own colour follows the pointer
+   (--mx / --my are written by site.js) */
+.tcard {
+  position: relative;
+}
+.book::after,
+.tcard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    24rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--tc, var(--accent)) 11%, transparent),
+    transparent 62%
+  );
+  transition: opacity 0.45s var(--ease);
+}
+.book:hover::after,
+.tcard:hover::after {
+  opacity: 1;
+}
+
 /* progress bars fill from the left */
 .bar i {
   transform-origin: left;
@@ -533,8 +562,8 @@ body {
 }
 
 .steps > li::before {
-  font-family: var(--mono);
-  font-weight: 500;
+  font-family: var(--sans);
+  font-weight: 700;
   font-size: 12px;
 }
 
@@ -551,9 +580,9 @@ body {
 }
 
 .prose th {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -703,6 +732,8 @@ footer {
   .book .cta,
   .resume .go,
   .book::before,
+  .book::after,
+  .tcard::after,
   .btn.primary::after,
   #theme,
   .themebtn {

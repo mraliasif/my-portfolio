@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { experience } from "../data/content";
-import { fadeUp } from "../lib/motion";
+import { drawLine, fadeUp } from "../lib/motion";
 import SectionHeader from "./SectionHeader";
 
 export default function Experience() {
@@ -22,10 +22,17 @@ export default function Experience() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-              className="group grid gap-x-12 gap-y-4 border-t border-line py-9 transition-colors duration-500 last:pb-0 hover:border-accent/50 sm:py-11 md:grid-cols-[13rem_1fr]"
+              className="group relative grid gap-x-12 gap-y-4 border-t border-line py-9 transition-colors duration-500 last:pb-0 hover:border-accent/50 sm:py-11 md:grid-cols-[13rem_1fr]"
             >
+              {/* accent head that draws along the rule as the entry arrives,
+                  and runs further on hover */}
+              <motion.span
+                variants={drawLine}
+                className="absolute -top-px left-0 h-px w-14 origin-left bg-accent transition-[width] duration-500 ease-out group-hover:w-40"
+                aria-hidden
+              />
               <div>
-                <p className="font-mono text-[0.8rem] text-ink transition-colors duration-300 group-hover:text-accent">
+                <p className="text-[0.8rem] font-semibold tabular-nums text-ink transition-colors duration-300 group-hover:text-accent">
                   {entry.period}
                 </p>
                 <p className="mt-1.5 text-sm text-ink-3">{entry.location}</p>

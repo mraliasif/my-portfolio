@@ -19,12 +19,13 @@
   --color-accent-soft: color-mix(in srgb, var(--color-accent) 11%, #0a0b0d);
   --color-on-accent: #04140d;
 
+  /* Two families: Bricolage Grotesque for headlines and figures, Poppins for
+     body text and labels. */
   --font-display:
-    "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    "Bricolage Grotesque", "Poppins", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
   --font-sans:
-    "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono:
-    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -76,30 +77,33 @@
 }
 
 @layer components {
-  /* Display serif: Playfair Display at regular weight, with lining figures so
-     numbers sit level with capitals. */
+  /* Display type: Bricolage Grotesque semibold, set tight, with lining
+     figures so numbers sit level with capitals. */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
     line-height: 1.08;
     text-wrap: balance;
     font-variant-numeric: lining-nums;
   }
   .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
     font-variant-numeric: lining-nums;
   }
 
-  /* Italic accent word inside a display headline. */
+  /* Accent word inside a display headline. Upright: Bricolage Grotesque has
+     no italic, and a slanted fake one looks cheap. */
   .display em,
   .em {
-    font-style: italic;
+    font-style: normal;
     color: var(--color-accent);
   }
 
-  /* Small mono label that opens sections and captions figures. */
+  /* Small spaced-out label that opens sections and captions figures. */
   .eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -298,6 +302,98 @@
     -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 96%);
   }
 
+  /* Hero backdrop trace (HeroTrace.tsx): sits low in the hero and fades out
+     toward the left so it never competes with the intro copy. */
+  .hero-trace {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 52%;
+    pointer-events: none;
+    opacity: 0.6;
+    mask-image: linear-gradient(to right, transparent 24%, black 72%);
+    -webkit-mask-image: linear-gradient(to right, transparent 24%, black 72%);
+  }
+  /* phones: keep the trace below the intro copy */
+  @media (max-width: 639px) {
+    .hero-trace {
+      height: 30%;
+    }
+  }
+  .trace-beacon {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 14px 2px
+      color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+  .trace-beacon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid var(--color-accent);
+    animation: beacon 2.4s var(--ease-soft) infinite;
+  }
+
+  /* Cursor spotlight: an accent glow that follows the pointer across a card.
+     --mx / --my are written by useSpotlight (src/lib/spotlight.ts). */
+  .spot {
+    position: relative;
+  }
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--color-accent) 11%, transparent),
+      transparent 62%
+    );
+    transition: opacity 0.45s var(--ease-soft);
+  }
+  .spot:hover::after {
+    opacity: 1;
+  }
+
+  /* Border beam: a short run of accent light that travels round the edge of
+     the featured panel. The ring is drawn by masking a conic gradient down to
+     a 1px frame; the dim layer underneath is the panel's resting border. */
+  .beam::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from var(--beam-angle),
+        transparent 0 72%,
+        color-mix(in srgb, var(--color-accent) 55%, transparent) 86%,
+        var(--color-accent) 93%,
+        transparent 100%
+      ),
+      linear-gradient(
+        color-mix(in srgb, var(--color-accent) 22%, var(--color-line)),
+        color-mix(in srgb, var(--color-accent) 22%, var(--color-line))
+      );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    animation: beam 8s linear infinite;
+  }
+
   /* Page-wide backdrop: very low accent glows that stay behind the content
      and drift slowly, so the black never reads as flat. Gradients only (no
      blur filter) so they stay cheap. */
@@ -372,6 +468,27 @@
   }
 }
 
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+@keyframes beacon {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
 @keyframes drift-a {
   from {
     transform: translate3d(0, 0, 0) scale(1);
@@ -419,7 +536,12 @@
     display: none;
   }
   .ambient span,
-  .panel-glow {
+  .panel-glow,
+  .beam::before,
+  .trace-beacon::after {
     animation: none;
+  }
+  .spot::after {
+    transition: none;
   }
 }
