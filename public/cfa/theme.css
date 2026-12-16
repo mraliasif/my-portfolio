@@ -47,6 +47,10 @@
   --mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --wash-1: rgba(40, 135, 95, 0.2);
+  --wash-2: rgba(40, 135, 95, 0.07);
+  --sheen: rgba(255, 255, 255, 0.24);
 }
 
 :root[data-theme="dark"] {
@@ -77,13 +81,106 @@
   --fbg: #1a231e;
   --ontc: #0f1512;
   --shadow: none;
-  --shadow-lift: none;
+  --shadow-lift: 0 26px 46px -30px rgba(0, 0, 0, 0.9);
+
+  --wash-1: rgba(96, 200, 152, 0.13);
+  --wash-2: rgba(96, 200, 152, 0.045);
+  --sheen: rgba(255, 255, 255, 0.3);
 }
 
-html,
-body {
+html {
   background: var(--bg);
+}
+body {
+  background: transparent;
   color: var(--ink);
+}
+
+/* ---------- backdrop: soft green washes that drift very slowly ----------
+   Same treatment as the portfolio. Gradients only, no blur filter. */
+body::before,
+body::after,
+html::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    var(--wash-1),
+    var(--wash-2) 55%,
+    transparent 74%
+  );
+  will-change: transform;
+}
+body::before {
+  right: -16vw;
+  top: -26vw;
+  width: max(64vw, 32rem);
+  height: max(64vw, 32rem);
+  animation: cfa-drift-a 22s ease-in-out infinite alternate;
+}
+body::after {
+  left: -24vw;
+  top: 34vh;
+  width: max(56vw, 28rem);
+  height: max(56vw, 28rem);
+  opacity: 0.85;
+  animation: cfa-drift-b 28s ease-in-out infinite alternate;
+}
+html::after {
+  right: -6vw;
+  bottom: -30vw;
+  width: max(50vw, 26rem);
+  height: max(50vw, 26rem);
+  opacity: 0.8;
+  animation: cfa-drift-c 34s ease-in-out infinite alternate;
+}
+
+@keyframes cfa-drift-a {
+  to {
+    transform: translate3d(-7vw, 6vh, 0) scale(1.1);
+  }
+}
+@keyframes cfa-drift-b {
+  to {
+    transform: translate3d(8vw, -7vh, 0) scale(1.12);
+  }
+}
+@keyframes cfa-drift-c {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: translate3d(-9vw, -8vh, 0) scale(0.95);
+  }
+}
+
+/* reading-progress line (the element is added by site.js) */
+.cfa-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* thin scrollbars (tab strip, sidebar) follow the theme instead of the OS */
+.tabs,
+.side {
+  scrollbar-color: color-mix(in srgb, var(--ink3) 45%, transparent) transparent;
+}
+
+/* sticky bars let the washes show through */
+.topbar,
+.tabs {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 body {
@@ -236,25 +333,161 @@ body {
 .allbooks,
 .search,
 .rlink,
+.rl,
 .chip {
   transition:
-    background-color 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    transform 0.3s var(--ease);
 }
 
+/* buttons lift on hover and press in on click */
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: 999px;
   font-weight: 500;
   padding: 8px 16px;
 }
+.btn:hover,
+.tab:hover,
+.iconbtn:hover,
+.allbooks:hover {
+  transform: translateY(-2px);
+}
+.btn:active,
+.tab:active,
+.iconbtn:active,
+.allbooks:active {
+  transform: translateY(0) scale(0.96);
+  transition-duration: 0.12s;
+}
+.btn:hover {
+  box-shadow: var(--shadow-lift);
+}
 .btn.primary {
   box-shadow: 0 8px 22px -12px var(--tc, var(--accent));
+}
+.btn.primary:hover {
+  box-shadow: 0 14px 28px -12px var(--tc, var(--accent));
+}
+/* a band of light sweeps across the filled buttons on hover */
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    var(--sheen) 50%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease);
+}
+.btn.primary:hover::after {
+  transform: translateX(120%);
 }
 
 .iconbtn {
   border-radius: 999px;
+}
+/* the half-moon turns over when dark mode is on */
+#theme,
+.themebtn {
+  font-size: 15px;
+  line-height: 1;
+  transition:
+    background-color 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.6s var(--ease);
+}
+:root[data-theme="dark"] #theme,
+:root[data-theme="dark"] .themebtn {
+  transform: rotate(180deg);
+}
+:root[data-theme="dark"] #theme:hover,
+:root[data-theme="dark"] .themebtn:hover {
+  transform: rotate(180deg) translateY(2px);
+}
+#theme:hover,
+.themebtn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* phones: the title takes the room and the toggle sits at the right */
+.topbar .t {
+  flex: 1;
+  min-width: 0;
+}
+.topbar .themebtn {
+  margin-left: auto;
+}
+
+.opt:hover:not([disabled]),
+.rl:hover {
+  transform: translateX(3px);
+}
+.rlink:hover {
+  transform: translateX(2px);
+}
+.chip:hover {
+  border-color: var(--tc, var(--accent));
+  color: var(--tc, var(--accent));
+}
+
+/* "Open book" and "Resume" labels nudge forward with their card */
+.book .cta,
+.resume .go {
+  transition: transform 0.35s var(--ease);
+}
+.book:hover .cta,
+.resume:hover .go {
+  transform: translateX(5px);
+}
+.resume {
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.resume:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* an accent rule draws across the top of a book card on hover */
+.book::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: -1px;
+  height: 2px;
+  background: var(--tc, var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+.book:hover::before {
+  transform: scaleX(1);
+}
+
+/* progress bars fill from the left */
+.bar i {
+  transform-origin: left;
+  animation: cfa-grow 1.1s var(--ease) 0.25s backwards;
+}
+@keyframes cfa-grow {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .tab {
@@ -338,9 +571,117 @@ footer {
   }
 }
 
+/* ---------- entry animations ----------
+   "backwards" fill only: once an animation ends the element returns to its
+   own styles, so hover transforms keep working. */
+@keyframes cfa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* home page: header and hero on load */
+  header.top {
+    animation: cfa-rise 0.7s var(--ease) backwards;
+  }
+  .hero > * {
+    animation: cfa-rise 0.9s var(--ease) backwards;
+  }
+  .hero > :nth-child(1) {
+    animation-delay: 0.08s;
+  }
+  .hero > :nth-child(2) {
+    animation-delay: 0.16s;
+  }
+  .hero > :nth-child(3) {
+    animation-delay: 0.26s;
+  }
+  .hero > :nth-child(4) {
+    animation-delay: 0.36s;
+  }
+  .hero > :nth-child(5) {
+    animation-delay: 0.46s;
+  }
+
+  /* home page: each section rises in when scrolled to (classes from site.js) */
+  .rv-on .rv:not(.in) {
+    opacity: 0;
+  }
+  .rv.in > *,
+  .rv.in .book,
+  .rv.in .tocbook,
+  .rv.in .layer {
+    animation: cfa-rise 0.8s var(--ease) backwards;
+  }
+  .rv.in > .books,
+  .rv.in > .toc,
+  .rv.in > .layers {
+    animation: none;
+  }
+  .rv.in > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .rv.in > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .rv.in :is(.book, .tocbook, .layer):nth-child(1) {
+    animation-delay: 0.14s;
+  }
+  .rv.in :is(.book, .tocbook, .layer):nth-child(2) {
+    animation-delay: 0.22s;
+  }
+  .rv.in :is(.book, .tocbook, .layer):nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .rv.in :is(.book, .tocbook, .layer):nth-child(4) {
+    animation-delay: 0.38s;
+  }
+  .rv.in :is(.book, .tocbook, .layer):nth-child(n + 5) {
+    animation-delay: 0.46s;
+  }
+
+  /* book pages: the home screen and each newly opened section */
+  .enter-on .home > *:not(.cards),
+  .enter-on .home .tcard,
+  .enter-on #body > .sec,
+  .enter-on .rhead {
+    animation: cfa-rise 0.7s var(--ease) backwards;
+  }
+  .enter-on .home > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .enter-on .home > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .enter-on .home > :nth-child(n + 5) {
+    animation-delay: 0.4s;
+  }
+  .enter-on .home .tcard:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+  .enter-on .home .tcard:nth-child(2) {
+    animation-delay: 0.27s;
+  }
+  .enter-on .home .tcard:nth-child(3) {
+    animation-delay: 0.34s;
+  }
+  .enter-on .home .tcard:nth-child(n + 4) {
+    animation-delay: 0.41s;
+  }
+  .enter-on #body > .sec:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .enter-on #body > .sec:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book,
   .tcard,
+  .resume,
   .btn,
   .iconbtn,
   .tab,
@@ -348,11 +689,41 @@ footer {
   .allbooks,
   .search,
   .rlink,
-  .chip {
+  .rl,
+  .chip,
+  .book .cta,
+  .resume .go,
+  .book::before,
+  .btn.primary::after,
+  #theme,
+  .themebtn {
     transition: none;
   }
   .book:hover,
-  .tcard:hover {
+  .tcard:hover,
+  .resume:hover,
+  .btn:hover,
+  .btn:active,
+  .tab:hover,
+  .tab:active,
+  .iconbtn:hover,
+  .iconbtn:active,
+  .allbooks:hover,
+  .allbooks:active,
+  .opt:hover:not([disabled]),
+  .rl:hover,
+  .rlink:hover,
+  .book:hover .cta,
+  .resume:hover .go {
     transform: none;
+  }
+  .btn.primary::after {
+    display: none;
+  }
+  body::before,
+  body::after,
+  html::after,
+  .bar i {
+    animation: none;
   }
 }

@@ -173,6 +173,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 .allbooks{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;margin:2px 4px 12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}.allbooks:hover{color:var(--ink);border-color:var(--ink3)}
 </style>
 <link rel="stylesheet" href="../theme.css">
+<script src="../site.js"></script>
 </head>
 <body>
 <div class="scrim" id="scrim"></div>
@@ -1733,8 +1734,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const strip=h=>h.replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").replace(/\s+/g," ");
 
 /* theme */
-const th=store.get("theme",null); if(th) document.documentElement.setAttribute("data-theme",th);
-$("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||"light";const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);store.set("theme",nx)};
+/* light/dark is handled site-wide by ../site.js */
 
 function nav(filter){
   const f=(filter||"").trim().toLowerCase();
@@ -1773,7 +1773,7 @@ function home(){
   let cards="";
   for(const k of Object.keys(TOPICS)){const rs=counts(k);if(!rs.length)continue;const dn=rs.filter(r=>done[r.n]).length;
     cards+=`<button class="tcard" data-r="${rs[0].n}" style="--tc:${TOPICS[k].color}"><h3>${TOPICS[k].name}</h3><p>${TOPICS[k].blurb}</p><div style="font-size:13px;color:var(--ink3)">Readings ${rs[0].n}–${rs[rs.length-1].n} · ${dn}/${rs.length} done</div><div class="bar"><i style="width:${100*dn/rs.length}%;background:var(--tc)"></i></div></button>`}
-  $("#main").innerHTML=`<div class="topbar"><button class="iconbtn" id="burger" aria-label="Menu">☰</button><span class="t">CFA L1 · Book 4</span></div>
+  $("#main").innerHTML=`<div class="topbar"><button class="iconbtn" id="burger" aria-label="Menu">☰</button><span class="t">CFA L1 · Book 4</span><button class="iconbtn themebtn" type="button" aria-label="Toggle light/dark" title="Toggle light/dark">◐</button></div>
   <div class="home" style="padding-top:26px"><div class="kicker" style="--tc:var(--accent)">SchweserNotes 2027 · Book 4</div><h2>Learn every reading three times over: simply, intuitively, then exam-precise.</h2>
   <p class="lead">23 readings, each taught in the same nine layers, plus a quick quiz. Pick a topic to start, or jump in from the sidebar. Calculators inside the maths sections let you move the inputs and watch the answer change.</p>
   <div class="cards">${cards}</div>
@@ -1819,7 +1819,7 @@ function go(n,sec,noscroll){
   const body=state.all?SECS.map((s,i)=>secHTML(r,s[0],s[1],i)).join(""):(()=>{const i=SECS.findIndex(s=>s[0]===state.s);return secHTML(r,SECS[i][0],SECS[i][1],i)})();
   const si=SECS.findIndex(s=>s[0]===state.s);
   const secPager=state.all?"":`<div class="pager">${si>0?`<button class="btn" data-sp="${SECS[si-1][0]}">← ${SECS[si-1][1]}</button>`:"<span></span>"}${si<SECS.length-1?`<button class="btn primary" data-sp="${SECS[si+1][0]}">${SECS[si+1][1]} →</button>`:(next?`<button class="btn primary" data-go="${next.n}">Next: R${next.n} ${esc(next.title)} →</button>`:"<span></span>")}</div>`;
-  $("#main").innerHTML=`<div class="topbar"><button class="iconbtn" id="burger" aria-label="Menu">☰</button><span class="t">R${r.n} · ${esc(r.title)}</span></div>
+  $("#main").innerHTML=`<div class="topbar"><button class="iconbtn" id="burger" aria-label="Menu">☰</button><span class="t">R${r.n} · ${esc(r.title)}</span><button class="iconbtn themebtn" type="button" aria-label="Toggle light/dark" title="Toggle light/dark">◐</button></div>
   <header class="rhead" style="--tc:${t.color}"><div class="kicker"><a href="#" id="homelink" style="color:inherit;text-decoration:none">Book 4</a> · ${t.name} · Reading ${r.n}</div><h2>${esc(r.title)}</h2>
   <details class="los"><summary>Learning outcomes (LOS)</summary><ul>${r.los.map(l=>`<li>${l}</li>`).join("")}</ul></details>
   <div class="actions"><button class="btn${done[r.n]?" on":""}" id="markdone">${done[r.n]?"✓ Marked done":"Mark reading done"}</button><button class="btn" id="toggleall">${state.all?"Show one section at a time":"Show all sections on one page"}</button></div></header>
