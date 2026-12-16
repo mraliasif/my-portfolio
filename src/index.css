@@ -362,35 +362,27 @@
   }
 
   /* Border beam: a short run of accent light that travels round the edge of
-     the featured panel. The ring is drawn by masking a conic gradient down to
-     a 1px frame; the dim layer underneath is the panel's resting border. */
-  .beam::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 1px;
-    pointer-events: none;
+     the featured panel. Drawn with the panel's own backgrounds: the card
+     colour fills the padding box, and the beam plus the resting ring show
+     only through the 1px transparent border. No mask and no overlay, so
+     nothing can end up covering the panel's content. */
+  .beam {
+    border: 1px solid transparent;
     background:
+      linear-gradient(var(--color-card), var(--color-card)) padding-box,
       conic-gradient(
-        from var(--beam-angle),
-        transparent 0 72%,
-        color-mix(in srgb, var(--color-accent) 55%, transparent) 86%,
-        var(--color-accent) 93%,
-        transparent 100%
-      ),
+          from var(--beam-angle),
+          transparent 0 72%,
+          color-mix(in srgb, var(--color-accent) 55%, transparent) 86%,
+          var(--color-accent) 93%,
+          transparent 100%
+        )
+        border-box,
       linear-gradient(
-        color-mix(in srgb, var(--color-accent) 22%, var(--color-line)),
-        color-mix(in srgb, var(--color-accent) 22%, var(--color-line))
-      );
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
+          color-mix(in srgb, var(--color-accent) 22%, var(--color-line)),
+          color-mix(in srgb, var(--color-accent) 22%, var(--color-line))
+        )
+        border-box;
     animation: beam 8s linear infinite;
   }
 
@@ -537,7 +529,7 @@
   }
   .ambient span,
   .panel-glow,
-  .beam::before,
+  .beam,
   .trace-beacon::after {
     animation: none;
   }
