@@ -4,8 +4,8 @@
   "description": "Finance, equity research and CFA — portfolio of Muhammad Ali Raza.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F4EC",
-  "theme_color": "#0F4C3A",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
   "icons": [
     {
       "src": "/logo.svg",

@@ -13,8 +13,8 @@ import Stats from "./components/Stats";
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-paper text-ink">
-        {/* soft light-green washes behind everything */}
+      <div className="relative min-h-screen bg-obsidian text-ink">
+        {/* low accent glows behind everything */}
         <div className="ambient" aria-hidden>
           <span className="ambient-a" />
           <span className="ambient-b" />

@@ -1,13 +1,66 @@
-/* Editorial theme matched to the portfolio: ivory paper, green-black ink,
-   hairline rules, soft shadows and one deep-green accent. Content and layout
-   are untouched; this file only re-tokens the pages and refines the type.
-   Light is the default whatever the OS prefers, to match the portfolio; dark
-   applies only when the reader switches it on with the page's own toggle. */
+/* Obsidian theme matched to the portfolio: near-black surfaces, muted card
+   borders and one signal-green accent. Content and layout are untouched; this
+   file only re-tokens the pages and refines the type.
+   Dark is the default whatever the OS prefers, to match the portfolio; the
+   ivory light theme applies only when the reader switches it on with the
+   page's own toggle.
+   The accent is the only saturated colour. Topics and books that need to be
+   told apart get quiet steel, sand and mauve tints, so the accent still reads
+   as "you are here". Right / wrong / caution keep their own alert colours. */
 
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap");
 
 :root,
-:root:not([data-theme="dark"]) {
+:root:not([data-theme="light"]) {
+  color-scheme: dark;
+
+  --bg: #0a0b0d;
+  --panel: #121417;
+  --panel2: #1a1d21;
+  --ink: #e9ebee;
+  --ink2: #a4aab3;
+  --ink3: #7c838d;
+  --line: #22262c;
+
+  --accent: #3ddc97;
+  --quant: #3ddc97;
+  --econ: #93a7bd;
+  --cf: #c2b08f;
+  --b1: #3ddc97;
+  --b2: #93a7bd;
+  --b3: #c2b08f;
+  --b4: #b3a1c2;
+
+  --good: #3ddc97;
+  --goodbg: #0f2a1f;
+  --bad: #ff7d6e;
+  --badbg: #2e1512;
+  --warnbg: #2b2310;
+  --warn: #f2c261;
+
+  --fbg: #0d0f11;
+  --ontc: #04140d;
+  --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 26px 46px -30px rgba(0, 0, 0, 0.9);
+
+  --display: "Playfair Display", "Iowan Old Style", "Palatino Linotype",
+    Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Geist", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --wash-1: rgba(61, 220, 151, 0.09);
+  --wash-2: rgba(61, 220, 151, 0.03);
+  --sheen: rgba(255, 255, 255, 0.38);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
   --bg: #f7f4ec;
   --panel: #fffdf8;
   --panel2: #efebe0;
@@ -39,53 +92,9 @@
   --shadow-lift: 0 1px 0 rgba(23, 32, 27, 0.03),
     0 28px 50px -28px rgba(23, 32, 27, 0.4);
 
-  --display: "Playfair Display", "Iowan Old Style", "Palatino Linotype",
-    Georgia, serif;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Geist", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
-    Consolas, monospace;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
   --wash-1: rgba(40, 135, 95, 0.2);
   --wash-2: rgba(40, 135, 95, 0.07);
   --sheen: rgba(255, 255, 255, 0.24);
-}
-
-:root[data-theme="dark"] {
-  --bg: #0f1512;
-  --panel: #151d19;
-  --panel2: #1c2621;
-  --ink: #ece8dc;
-  --ink2: #b3b8b0;
-  --ink3: #8a928b;
-  --line: #2a352f;
-
-  --accent: #7fc4a6;
-  --quant: #7fc4a6;
-  --econ: #8fb4e0;
-  --cf: #e0b070;
-  --b1: #7fc4a6;
-  --b2: #8fb4e0;
-  --b3: #e0b070;
-  --b4: #d49bbb;
-
-  --good: #5fd394;
-  --goodbg: #163325;
-  --bad: #ff8a7d;
-  --badbg: #3a1a17;
-  --warnbg: #3a2e14;
-  --warn: #f4c76a;
-
-  --fbg: #1a231e;
-  --ontc: #0f1512;
-  --shadow: none;
-  --shadow-lift: 0 26px 46px -30px rgba(0, 0, 0, 0.9);
-
-  --wash-1: rgba(96, 200, 152, 0.13);
-  --wash-2: rgba(96, 200, 152, 0.045);
-  --sheen: rgba(255, 255, 255, 0.3);
 }
 
 html {
@@ -96,7 +105,7 @@ body {
   color: var(--ink);
 }
 
-/* ---------- backdrop: soft green washes that drift very slowly ----------
+/* ---------- backdrop: low accent glows that drift very slowly ----------
    Same treatment as the portfolio. Gradients only, no blur filter. */
 body::before,
 body::after,
@@ -289,7 +298,7 @@ body {
   font-variant-numeric: lining-nums;
 }
 
-/* ---------- surfaces: paper card, hairline edge, soft shadow ---------- */
+/* ---------- surfaces: obsidian card, muted edge, lit top rim ---------- */
 .book,
 .tocbook,
 .tcard,
@@ -397,7 +406,7 @@ body {
 .iconbtn {
   border-radius: 999px;
 }
-/* the half-moon turns over when dark mode is on */
+/* the half-moon turns over when the light theme is on */
 #theme,
 .themebtn {
   font-size: 15px;
@@ -408,12 +417,12 @@ body {
     color 0.3s var(--ease),
     transform 0.6s var(--ease);
 }
-:root[data-theme="dark"] #theme,
-:root[data-theme="dark"] .themebtn {
+:root[data-theme="light"] #theme,
+:root[data-theme="light"] .themebtn {
   transform: rotate(180deg);
 }
-:root[data-theme="dark"] #theme:hover,
-:root[data-theme="dark"] .themebtn:hover {
+:root[data-theme="light"] #theme:hover,
+:root[data-theme="light"] .themebtn:hover {
   transform: rotate(180deg) translateY(2px);
 }
 #theme:hover,

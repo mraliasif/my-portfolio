@@ -19,7 +19,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "0px 0px -60px 0px" }}
               transition={{ duration: 0.8, delay: index * 0.08, ease }}
-              className="border-t border-ink pt-5"
+              className="border-t border-line-strong pt-5"
             >
               <p className="eyebrow text-accent">
                 {String(index + 1).padStart(2, "0")}

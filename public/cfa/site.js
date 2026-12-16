@@ -1,5 +1,6 @@
 /* Shared behaviour for every CFA companion page:
-   - one light/dark setting remembered across the home page and all four books
+   - one dark/light setting (dark unless the reader picks light) remembered
+     across the home page and all four books
    - a reading-progress line at the top of the page
    - entry animations (switched off when the reader prefers reduced motion)
    Loaded in <head> so the saved theme applies before the page first paints. */
@@ -7,7 +8,7 @@
   "use strict";
 
   var KEY = "cfa1site:theme";
-  var PAPER = { light: "#f7f4ec", dark: "#0f1512" };
+  var PAPER = { light: "#f7f4ec", dark: "#0a0b0d" };
   var root = document.documentElement;
   var reduce =
     !!window.matchMedia &&
@@ -45,7 +46,7 @@
     }
   }
 
-  apply(saved() || "light");
+  apply(saved() || "dark");
   if (!reduce) root.classList.add("enter-on");
 
   /* The toggle sits in the sidebar on wide screens and in the top bar on
@@ -59,7 +60,7 @@
 
   /* keep other open tabs in step */
   window.addEventListener("storage", function (event) {
-    if (event.key === KEY) apply(saved() || "light");
+    if (event.key === KEY) apply(saved() || "dark");
   });
 
   function ready(fn) {
@@ -71,7 +72,7 @@
   }
 
   ready(function () {
-    apply(root.getAttribute("data-theme") || "light");
+    apply(root.getAttribute("data-theme") || "dark");
 
     /* ---------- reading-progress line ---------- */
     var bar = document.createElement("div");

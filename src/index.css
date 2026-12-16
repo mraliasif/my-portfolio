@@ -1,19 +1,23 @@
-/* EDITORIAL THEME — ivory paper, green-black ink, hairline rules, one deep-green accent */
+/* OBSIDIAN THEME — near-black surfaces, muted card borders and one signal
+   accent, kept for active states, live indicators and calls to action.
+   Every tint of the accent is mixed from --color-accent, so swapping that one
+   value re-colours the whole site. */
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f4ec;
-  --color-paper-2: #efebe0;
-  --color-card: #fffdf8;
-  --color-ink: #17201b;
-  --color-ink-2: #4b554f;
-  --color-ink-3: #66706a;
-  --color-line: #dcd7ca;
-  --color-line-strong: #c2bcab;
-  --color-accent: #0f4c3a;
-  --color-accent-deep: #0a382b;
-  --color-accent-soft: #e4ece6;
-  --color-on-accent: #f3efe4;
+  --color-obsidian: #0a0b0d;
+  --color-obsidian-2: #0e1012;
+  --color-card: #121417;
+  --color-card-2: #171a1e;
+  --color-ink: #e9ebee;
+  --color-ink-2: #a4aab3;
+  --color-ink-3: #7c838d;
+  --color-line: #20242a;
+  --color-line-strong: #343a42;
+  --color-accent: #3ddc97;
+  --color-accent-bright: #6aecb4;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 11%, #0a0b0d);
+  --color-on-accent: #04140d;
 
   --font-display:
     "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -27,12 +31,14 @@
 
 @layer base {
   html {
+    color-scheme: dark;
+    background: var(--color-obsidian);
     scroll-behavior: smooth;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-obsidian);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -58,11 +64,11 @@
   width: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-paper);
+  background: var(--color-obsidian);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-line-strong);
-  border: 3px solid var(--color-paper);
+  border: 3px solid var(--color-obsidian);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -152,45 +158,35 @@
     background: var(--color-accent);
     color: var(--color-on-accent);
     box-shadow:
-      0 1px 2px rgba(10, 56, 43, 0.25),
-      0 8px 22px -10px rgba(10, 56, 43, 0.55);
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent),
+      0 10px 30px -14px color-mix(in srgb, var(--color-accent) 65%, transparent);
   }
   .btn-primary:hover {
-    background: var(--color-accent-deep);
+    background: var(--color-accent-bright);
     box-shadow:
-      0 1px 2px rgba(10, 56, 43, 0.3),
-      0 16px 30px -10px rgba(10, 56, 43, 0.65);
+      0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent),
+      0 16px 38px -12px color-mix(in srgb, var(--color-accent) 75%, transparent);
   }
-  /* a band of light sweeps across the filled buttons on hover */
-  .btn-primary::after,
-  .btn-inverse::after {
+  /* a band of light sweeps across the filled button on hover */
+  .btn-primary::after {
     background: linear-gradient(
       105deg,
       transparent 32%,
-      rgba(255, 255, 255, 0.24) 50%,
+      rgba(255, 255, 255, 0.38) 50%,
       transparent 68%
     );
     transform: translateX(-120%);
     transition: transform 0.8s var(--ease-soft);
   }
-  .btn-inverse::after {
-    background: linear-gradient(
-      105deg,
-      transparent 32%,
-      rgba(15, 76, 58, 0.14) 50%,
-      transparent 68%
-    );
-  }
-  .btn-primary:hover::after,
-  .btn-inverse:hover::after {
+  .btn-primary:hover::after {
     transform: translateX(120%);
   }
   .btn-secondary {
     border-color: var(--color-line-strong);
     color: var(--color-ink);
-    background: transparent;
+    background: color-mix(in srgb, var(--color-card) 60%, transparent);
   }
-  /* outline button fills with ink from the bottom on hover */
+  /* outline button fills with light from the bottom on hover */
   .btn-secondary::after {
     inset: -1px;
     background: var(--color-ink);
@@ -199,19 +195,10 @@
   }
   .btn-secondary:hover {
     border-color: var(--color-ink);
-    color: var(--color-paper);
+    color: var(--color-obsidian);
   }
   .btn-secondary:hover::after {
     transform: translateY(0);
-  }
-  /* Ivory button for use on the deep-green panel. */
-  .btn-inverse {
-    background: var(--color-on-accent);
-    color: var(--color-accent-deep);
-  }
-  .btn-inverse:hover {
-    background: #ffffff;
-    box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.55);
   }
 
   .tag {
@@ -230,19 +217,20 @@
       background-color 0.3s var(--ease-soft);
   }
   .tag:hover {
-    border-color: var(--color-accent);
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
     background: var(--color-accent-soft);
     color: var(--color-accent);
   }
 
-  /* Paper card with a hairline edge and a soft, low shadow. */
+  /* Obsidian card: one step up from the page, a muted edge and a faint lit
+     top rim in place of a drop shadow (shadows do not read on near-black). */
   .card {
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: 1rem;
     box-shadow:
-      0 1px 0 rgba(23, 32, 27, 0.02),
-      0 18px 40px -28px rgba(23, 32, 27, 0.28);
+      inset 0 1px 0 rgba(255, 255, 255, 0.035),
+      0 24px 48px -32px rgba(0, 0, 0, 0.9);
   }
   /* The lift itself is driven from the component (Framer owns the transform);
      this handles the edge, the shadow and the accent rule that draws in. */
@@ -267,10 +255,10 @@
     transform: scaleX(1);
   }
   .card-hover:hover {
-    border-color: var(--color-line-strong);
+    border-color: color-mix(in srgb, var(--color-accent) 32%, var(--color-line));
     box-shadow:
-      0 1px 0 rgba(23, 32, 27, 0.03),
-      0 28px 50px -28px rgba(23, 32, 27, 0.4);
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 30px 60px -34px color-mix(in srgb, var(--color-accent) 38%, transparent);
   }
 
   /* Text link whose underline draws in on hover. */
@@ -286,18 +274,23 @@
   .link-underline[data-active="true"] {
     background-size: 100% 1px;
   }
+  /* the section you are in: lit label, accent underline */
   .link-underline[data-active="true"] {
     color: var(--color-ink);
+    background-image: linear-gradient(
+      var(--color-accent),
+      var(--color-accent)
+    );
   }
 
-  /* Hero backdrop: faint ledger grid, fading downward. */
+  /* Hero backdrop: faint instrument grid, fading downward. */
   .hero-texture {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgba(23, 32, 27, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(23, 32, 27, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(233, 235, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(233, 235, 238, 0.04) 1px, transparent 1px);
     background-size:
       72px 72px,
       72px 72px;
@@ -305,8 +298,9 @@
     -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 96%);
   }
 
-  /* Page-wide backdrop: soft light-green washes that stay behind the content
-     and drift very slowly. Gradients only (no blur filter) so they stay cheap. */
+  /* Page-wide backdrop: very low accent glows that stay behind the content
+     and drift slowly, so the black never reads as flat. Gradients only (no
+     blur filter) so they stay cheap. */
   .ambient {
     position: fixed;
     inset: 0;
@@ -326,8 +320,8 @@
     height: max(64vw, 32rem);
     background: radial-gradient(
       closest-side,
-      rgba(40, 135, 95, 0.2),
-      rgba(40, 135, 95, 0.07) 55%,
+      color-mix(in srgb, var(--color-accent) 9%, transparent),
+      color-mix(in srgb, var(--color-accent) 3%, transparent) 55%,
       transparent 74%
     );
     animation: drift-a 22s ease-in-out infinite alternate;
@@ -339,8 +333,8 @@
     height: max(56vw, 28rem);
     background: radial-gradient(
       closest-side,
-      rgba(40, 135, 95, 0.16),
-      rgba(40, 135, 95, 0.05) 55%,
+      color-mix(in srgb, var(--color-accent) 7%, transparent),
+      color-mix(in srgb, var(--color-accent) 2.5%, transparent) 55%,
       transparent 74%
     );
     animation: drift-b 28s ease-in-out infinite alternate;
@@ -352,14 +346,14 @@
     height: max(50vw, 26rem);
     background: radial-gradient(
       closest-side,
-      rgba(40, 135, 95, 0.15),
-      rgba(40, 135, 95, 0.05) 55%,
+      color-mix(in srgb, var(--color-accent) 6%, transparent),
+      color-mix(in srgb, var(--color-accent) 2%, transparent) 55%,
       transparent 74%
     );
     animation: drift-c 34s ease-in-out infinite alternate;
   }
 
-  /* Slow-moving highlight inside the deep-green featured panel. */
+  /* Slow-moving accent glow inside the featured panel. */
   .panel-glow {
     position: absolute;
     right: -18%;
@@ -370,7 +364,7 @@
     pointer-events: none;
     background: radial-gradient(
       closest-side,
-      rgba(243, 239, 228, 0.17),
+      color-mix(in srgb, var(--color-accent) 15%, transparent),
       transparent 72%
     );
     will-change: transform;
@@ -421,8 +415,7 @@
   .btn:hover svg {
     transform: none;
   }
-  .btn-primary::after,
-  .btn-inverse::after {
+  .btn-primary::after {
     display: none;
   }
   .ambient span,

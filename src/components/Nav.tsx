@@ -51,7 +51,7 @@ export default function Nav() {
       transition={{ duration: 0.8, ease }}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
         solid
-          ? `border-line backdrop-blur-md ${open ? "bg-paper/97" : "bg-paper/85"}`
+          ? `border-line backdrop-blur-md ${open ? "bg-obsidian/97" : "bg-obsidian/80"}`
           : "border-transparent bg-transparent"
       }`}
     >
@@ -89,7 +89,7 @@ export default function Nav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 grid h-10 w-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/5 md:hidden"
+          className="-mr-2 grid h-10 w-10 place-items-center rounded-full text-ink transition-colors hover:bg-ink/10 md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
