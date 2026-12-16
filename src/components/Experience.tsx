@@ -1,85 +1,62 @@
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
 import { experience } from "../data/content";
+import { fadeUp } from "../lib/motion";
+import SectionHeader from "./SectionHeader";
 
 export default function Experience() {
   return (
-    <motion.section
+    <section
       id="experience"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="relative scroll-mt-28 py-24 sm:py-32"
+      className="scroll-mt-20 border-y border-line bg-card/60 py-24 sm:py-36"
     >
-      <div className="dot-field-soft" aria-hidden />
-      <div
-        className="pointer-events-none absolute -left-20 bottom-0 h-[280px] w-[280px] rounded-full border-2 border-[#0A0A0A] bg-lime-200"
-        aria-hidden
-      />
-      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-        >
-          <p className="font-mono text-xs font-bold tracking-[0.3em] text-orange-600">
-            03 — Experience
-          </p>
-          <h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-            Work <span className="text-gradient">Experience</span>.
-          </h2>
-        </motion.div>
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <SectionHeader index="03" label="Experience">
+          Where the training has been put to <em>work</em>.
+        </SectionHeader>
 
-        <div className="mt-14">
-          {experience.map((entry, index) => (
-            <motion.div
-              key={entry.role}
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
-              className="relative flex gap-5 pb-10 last:pb-0 sm:gap-7"
+        <ol className="mt-14 sm:mt-16">
+          {experience.map((entry) => (
+            <motion.li
+              key={`${entry.role}-${entry.org}`}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+              className="group grid gap-x-12 gap-y-4 border-t border-line py-9 transition-colors duration-500 last:pb-0 hover:border-accent/50 sm:py-11 md:grid-cols-[13rem_1fr]"
             >
-              <div className="relative flex flex-col items-center">
-                <span className="z-10 grid h-11 w-11 shrink-0 place-items-center rounded-lg border-2 border-[#0A0A0A] bg-yellow-300 text-[#0A0A0A] shadow-[3px_3px_0_0_#0A0A0A]">
-                  <Briefcase className="h-4 w-4" />
-                </span>
-                {index < experience.length - 1 && (
-                  <span
-                    className="absolute top-11 h-full w-[3px] bg-[#0A0A0A]/25"
-                    aria-hidden
-                  />
-                )}
+              <div>
+                <p className="font-mono text-[0.8rem] text-ink transition-colors duration-300 group-hover:text-accent">
+                  {entry.period}
+                </p>
+                <p className="mt-1.5 text-sm text-ink-3">{entry.location}</p>
               </div>
 
-              <div className="glass flex-1 rounded-xl p-6 sm:p-7">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
-                    {entry.role}
-                  </h3>
-                  <span className="font-mono text-xs font-bold text-orange-600">
-                    {entry.period}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-sm font-bold text-orange-600">{entry.org}</p>
-                <ul className="mt-4 space-y-2">
+              <div>
+                <h3 className="display text-2xl leading-[1.15] transition-transform duration-500 ease-out group-hover:translate-x-1.5 sm:text-[1.7rem]">
+                  {entry.role}
+                </h3>
+                <p className="mt-2 text-[0.95rem] font-medium text-accent">
+                  {entry.org}
+                </p>
+                <ul className="mt-5 max-w-2xl space-y-3">
                   {entry.bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex items-start gap-2.5 text-sm font-medium text-[#0A0A0A]/60"
+                      className="grid grid-cols-[1.25rem_1fr] text-[0.95rem] leading-relaxed text-ink-2"
                     >
-                      <span className="mt-[7px] h-2 w-2 shrink-0 rotate-45 bg-lime-500" />
+                      <span
+                        className="mt-[0.8em] h-px w-2.5 bg-line-strong"
+                        aria-hidden
+                      />
                       {bullet}
                     </li>
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
-    </motion.section>
+    </section>
   );
 }

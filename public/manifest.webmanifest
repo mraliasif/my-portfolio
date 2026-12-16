@@ -1,11 +1,11 @@
 {
-  "name": "freebuff.com application",
-  "short_name": "freebuff.com",
-  "description": "freebuff.com application",
+  "name": "Muhammad Ali Raza — Portfolio",
+  "short_name": "Ali Raza",
+  "description": "Finance, equity research and CFA — portfolio of Muhammad Ali Raza.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FDF6E3",
-  "theme_color": "#0A0A0A",
+  "background_color": "#F7F4EC",
+  "theme_color": "#0F4C3A",
   "icons": [
     {
       "src": "/logo.svg",

@@ -1852,7 +1852,7 @@ const strip=h=>h.replace(/<[^>]+>/g," ").replace(/&[a-z]+;/g," ").replace(/\s+/g
 
 /* theme */
 const th=store.get("theme",null); if(th) document.documentElement.setAttribute("data-theme",th);
-$("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);store.set("theme",nx)};
+$("#theme").onclick=()=>{const cur=document.documentElement.getAttribute("data-theme")||"light";const nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);store.set("theme",nx)};
 
 function nav(filter){
   const f=(filter||"").trim().toLowerCase();

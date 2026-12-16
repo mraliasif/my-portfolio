@@ -8,7 +8,12 @@
 
 export const profile = {
   name: "Muhammad Ali Raza",
-  role: "Finance Student · Equity Research · CFA Level 1 Candidate",
+  firstName: "Muhammad",
+  lastName: "Ali Raza",
+  kicker: "Aspiring Investment Banker",
+  role: "Finance Student · Equity Research · CFA Level I Candidate",
+  intro:
+    "Accounting and finance student at IBA Karachi and CFA Level I candidate. I write long-form equity research, build valuation models, and run PSX Indicators, a market intelligence workspace for Pakistan's markets.",
   location: "Karachi, Pakistan",
   phone: "+92-311-7023800",
   phoneHref: "tel:+923117023800",
@@ -16,6 +21,7 @@ export const profile = {
   linkedinHref: "https://www.linkedin.com/in/alirazaasif/",
   resumeHref: "/resume.pdf",
   resumeFileName: "Muhammad-Ali-Raza-Resume.pdf",
+  indicatorsHref: "https://indicators.alirazaasif.site/",
 };
 
 export const navLinks = [
@@ -31,7 +37,7 @@ export const cfaHref = "/cfa/";
 export const education = {
   school: "Institute of Business Administration (IBA Karachi)",
   degree: "B.S. Accounting & Finance",
-  designation: "CFA Level 1 Candidate",
+  designation: "CFA Level I Candidate",
   period: "Aug 2023 – May 2027",
   graduation: "Expected graduation · May 2027",
   coursework: [
@@ -45,8 +51,8 @@ export const education = {
     "Taxation",
   ],
   activities: [
-    "Director Finance & Registrations — IBA Accounting Club",
-    "Management Team — IBA Alumni & Placement Society",
+    { role: "Director, Finance & Registrations", org: "IBA Accounting Club" },
+    { role: "Management Team", org: "IBA Alumni & Placement Society" },
   ],
 };
 
@@ -60,10 +66,10 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: 4, suffix: "x", label: "Valuation Methods" },
-  { value: 30, suffix: "+", label: "Page Research Reports" },
-  { value: 29, label: "ESG Indicators Scored" },
-  { value: 600, suffix: "+", label: "Event Attendees Managed" },
+  { value: 4, suffix: "x", label: "Valuation methods" },
+  { value: 30, suffix: "+", label: "Page research reports" },
+  { value: 29, label: "ESG indicators scored" },
+  { value: 600, suffix: "+", label: "Event attendees managed" },
 ];
 
 export interface Metric {
@@ -71,16 +77,21 @@ export interface Metric {
   label: string;
 }
 
+export interface Feature {
+  label: string;
+  text: string;
+}
+
 export interface Project {
   title: string;
-  company?: string;
   tag: string;
-  grade?: string;
   summary: string;
-  bullets?: string[];
+  features?: Feature[];
   metrics?: Metric[];
   href: string;
-  /** Renders as a full-width horizontal card. */
+  /** Link label; defaults to "Read the report". */
+  cta?: string;
+  /** Renders as the full-width featured panel. */
   wide?: boolean;
 }
 
@@ -89,14 +100,32 @@ export const projects: Project[] = [
     title: "PSX Indicators",
     tag: "Market Intelligence Workspace",
     summary:
-      "Rebuilt from the ground up to kill tab-hunting. Markets, macro, a KSE-100 screener, live WACC + DCF models, watchlists and alerts now live on one screen — so you can start modelling instead of gathering data.",
-    bullets: [
-      "Markets — KSE-100, KMI-30, ALLSHR and sector indices with daily sparklines and 1D / 1W / MTD / YTD moves",
-      "Macro — 45 series across CPI, FX, rates, yield curve, commodities and remittances, each with an as-of date and one-click XLSX / CSV export",
-      "Companies — KSE-100 screener with P/E, market cap, free float, margins, EPS growth and latest quarter, plus a sectors guide",
-      "Models — transparent WACC feeder on live PIB 10Y and KIBOR 6M with editable assumptions, feeding a DCF (Gordon growth or exit multiple) that imports financials from XLSX, CSV or PDF",
-      "Watchlists & alerts — star any series, build custom lists, and get an email when a rule fires after the day's data lands",
-      "#K search — jump to any series, company or page without touching the mouse",
+      "Rebuilt from the ground up to end tab-hunting. Markets, macro, a KSE-100 screener, live WACC and DCF models, watchlists and alerts share one screen, so the time goes into modelling rather than gathering data.",
+    features: [
+      {
+        label: "Markets",
+        text: "KSE-100, KMI-30, ALLSHR and sector indices with daily sparklines and 1D / 1W / MTD / YTD moves.",
+      },
+      {
+        label: "Macro",
+        text: "45 series across CPI, FX, rates, the yield curve, commodities and remittances, each with an as-of date and one-click XLSX / CSV export.",
+      },
+      {
+        label: "Companies",
+        text: "KSE-100 screener with P/E, market cap, free float, margins, EPS growth and latest quarter, plus a sectors guide.",
+      },
+      {
+        label: "Models",
+        text: "A transparent WACC feeder on live PIB 10Y and KIBOR 6M with editable assumptions, feeding a DCF (Gordon growth or exit multiple) that imports financials from XLSX, CSV or PDF.",
+      },
+      {
+        label: "Watchlists & alerts",
+        text: "Star any series, build custom lists, and get an email when a rule fires after the day's data lands.",
+      },
+      {
+        label: "Keyboard search",
+        text: "Jump to any series, company or page without touching the mouse.",
+      },
     ],
     metrics: [
       { value: "45", label: "Macro Series" },
@@ -107,13 +136,14 @@ export const projects: Project[] = [
       { value: "Email", label: "Watchlist Alerts" },
     ],
     href: "https://indicators.alirazaasif.site/",
+    cta: "Open PSX Indicators",
     wide: true,
   },
   {
     title: "Pakistan Oilfields Limited (POL)",
     tag: "Equity Research",
     summary:
-      "Institutional-grade initiation report covering industry structure, regulatory environment, and an 8-year forward outlook FY2020–FY2027E. Four valuation methodologies triangulated to a price target with +1.5% upside.",
+      "Institutional-grade initiation report covering industry structure, the regulatory environment and an 8-year forward outlook, FY2020–FY2027E. Four valuation methodologies triangulate to a price target with +1.5% upside.",
     metrics: [
       { value: "~30pp", label: "Report Length" },
       { value: "50+", label: "Forecast Line Items" },
@@ -125,7 +155,7 @@ export const projects: Project[] = [
     title: "Fatima Fertilizers Limited",
     tag: "Equity Research",
     summary:
-      "Engineered a dynamic 3-statement financial model projecting 3-year performance, utilizing granular product-wise revenue build-ups (NP, CAN, DAP) and historical cost analysis to forecast margins.",
+      "A dynamic 3-statement model projecting 3-year performance, built on granular product-wise revenue build-ups (NP, CAN, DAP) and historical cost analysis to forecast margins.",
     metrics: [
       { value: "~25pp", label: "Report Length" },
       { value: "5+", label: "Forecasted Years" },
@@ -137,7 +167,7 @@ export const projects: Project[] = [
     title: "Abbott Laboratories",
     tag: "Capital Budgeting Analysis",
     summary:
-      "Analysed Abbott Labs Ltd's financials, calculating a WACC of 8% and a beta of 1.1 to assess investment risk and stability, providing insights into the company's financial stability and shareholder value.",
+      "A review of Abbott Labs Ltd's financials: a WACC of 8% and a beta of 1.1 frame the company's investment risk, financial stability and shareholder value.",
     metrics: [
       { value: "8%", label: "WACC" },
       { value: "0.5x", label: "Debt-to-Equity" },
@@ -147,9 +177,9 @@ export const projects: Project[] = [
   },
   {
     title: "FFBL / FFC Merger Analysis",
-    tag: "M&A Modeling",
+    tag: "M&A Modelling",
     summary:
-      "Five-scenario DCF for the proposed FFBL–FFC merger. Implied enterprise value PKR 66.5Bn, target price PKR 48, with granular NWC modeling and a PKR 118Bn terminal value at 4x EV/EBITDA exit multiple.",
+      "Five-scenario DCF for the proposed FFBL–FFC merger. Implied enterprise value of PKR 66.5Bn and a target price of PKR 48, with granular NWC modelling and a PKR 118Bn terminal value at a 4x EV/EBITDA exit multiple.",
     metrics: [
       { value: "66.5Bn", label: "EV (PKR)" },
       { value: "20.4%", label: "WACC" },
@@ -161,7 +191,7 @@ export const projects: Project[] = [
     title: "Tesla ESG Scoring Framework",
     tag: "ESG & Quantitative",
     summary:
-      "Proprietary 29-indicator ESG framework across 3 pillars benchmarking 5 global automakers via min-max normalization. OLS regression on ~25 firm-year observations quantified ESG–financial performance correlations.",
+      "A proprietary 29-indicator ESG framework across 3 pillars, benchmarking 5 global automakers through min-max normalisation. An OLS regression on ~25 firm-year observations quantifies the correlation between ESG and financial performance.",
     metrics: [
       { value: "29", label: "Indicators" },
       { value: "5", label: "Automakers" },
@@ -173,69 +203,84 @@ export const projects: Project[] = [
     title: "Diwali Dataset Dashboard",
     tag: "Power BI Dashboard",
     summary:
-      "Developed an interactive dashboard featuring charts and diagrams, after cleaning and analysing the Diwali dataset, enabling data-driven decision-making.",
+      "An interactive dashboard of charts and diagrams, built after cleaning and analysing the Diwali dataset to support data-driven decisions.",
     metrics: [
       { value: "7+", label: "Visualizations" },
       { value: "5000+", label: "Rows" },
       { value: "12+", label: "Variables" },
     ],
     href: "https://drive.google.com/drive/folders/11oWVRjdRPQhDypa8QGAvSKzjd8bBdSYR?usp=sharing",
+    cta: "View the dashboard",
   },
 ];
 
-export const experience = [
+export interface ExperienceEntry {
+  role: string;
+  org: string;
+  location: string;
+  period: string;
+  bullets: string[];
+}
+
+export const experience: ExperienceEntry[] = [
   {
     role: "Customer Experience Manager",
-    org: "Nafa: PSX Stock & Investing · Karachi, Pakistan",
+    org: "Nafa: PSX Stock & Investing",
+    location: "Karachi, Pakistan",
     period: "Sept 2026 – Present",
     bullets: [
-      "Manage client onboarding and KYC verification processes, ensuring accurate documentation and a smooth customer experience in compliance with brokerage requirements.",
-      "Act as the primary point of contact for clients, resolving account-related issues and coordinating with brokerage partner Chase Securities to facilitate timely solutions and improve customer satisfaction.",
+      "Manage client onboarding and KYC verification, keeping documentation accurate and the experience smooth while meeting brokerage requirements.",
+      "Serve as the primary point of contact for clients, resolving account issues and coordinating with brokerage partner Chase Securities for timely solutions.",
     ],
   },
   {
     role: "Data Analyst Intern",
-    org: "Fudge Consulting · Lahore, Pakistan",
+    org: "Fudge Consulting",
+    location: "Lahore, Pakistan",
     period: "Jun 2026 – Jul 2026",
     bullets: [
-      "Analyzed datasets to track key performance metrics and academic counseling outcomes, supporting data-driven decision-making.",
-      "Built Excel and Power BI dashboards to transform raw operational data into actionable insights, alongside quantitative research and data cleaning to support strategic reporting.",
+      "Analysed datasets tracking key performance metrics and academic counselling outcomes to support data-driven decisions.",
+      "Built Excel and Power BI dashboards that turn raw operational data into actionable insight, backed by quantitative research and data cleaning for strategic reporting.",
     ],
   },
   {
     role: "Social Work Intern",
-    org: "The Buraaq Association · Karachi, Sindh, Pakistan",
+    org: "The Buraaq Association",
+    location: "Karachi, Sindh, Pakistan",
     period: "Feb 2026 – Jun 2026",
     bullets: [
-      "Engaged participants and drove attendee involvement as part of the organizing team, supporting event execution and cross-functional coordination.",
-      "Co-organized a community donation drive, collecting clothing and blood contributions and coordinating distribution to underprivileged communities.",
+      "Drove participant engagement as part of the organising team, supporting event execution and cross-functional coordination.",
+      "Co-organised a community donation drive, collecting clothing and blood contributions and coordinating distribution to underprivileged communities.",
     ],
   },
   {
     role: "Freelance Product Analyst",
-    org: "FullGripEcom · Karachi, Pakistan",
+    org: "FullGripEcom",
+    location: "Karachi, Pakistan",
     period: "Nov 2025 – Feb 2026",
     bullets: [
-      "Researched and identified 12+ profitable product opportunities across 3 e-commerce niches (including leather jackets and overcoats) by analyzing competitor pricing, customer demand trends, and sell-through data prior to listing.",
-      "All identified products generated active revenue for the client following listing.",
+      "Identified 12+ profitable product opportunities across 3 e-commerce niches (including leather jackets and overcoats) by analysing competitor pricing, customer demand trends and sell-through data before listing.",
+      "Every identified product generated active revenue for the client after listing.",
     ],
   },
   {
     role: "Director, Finance & Registrations",
-    org: "IBA Accounting Club · Karachi, Pakistan",
+    org: "IBA Accounting Club",
+    location: "Karachi, Pakistan",
     period: "Sept 2024 – May 2025",
     bullets: [
-      "Managed end-to-end financial operations for The Vista Summit — IBA's flagship annual finance conference — overseeing a PKR 740,000 budget across vendor negotiations, cost controls, and disbursements for 600+ attendees including senior diplomats, politicians, and C-suite executives.",
-      "Designed and executed a full guest registration system for 600+ attendees from scratch, streamlining credential management, RSVP tracking, and on-ground logistics across all conference touchpoints.",
+      "Ran end-to-end financial operations for The Vista Summit, IBA's flagship annual finance conference: a PKR 740,000 budget spanning vendor negotiations, cost controls and disbursements for 600+ attendees, including senior diplomats, politicians and C-suite executives.",
+      "Designed and ran a guest registration system for 600+ attendees from scratch, covering credential management, RSVP tracking and on-ground logistics across every conference touchpoint.",
     ],
   },
   {
     role: "Student Fellow",
-    org: "Millennium Campus Network (MCN) · Remote, Global",
+    org: "Millennium Campus Network (MCN)",
+    location: "Remote, Global",
     period: "Jun 2024 – Aug 2025",
     bullets: [
-      "Selected to represent Pakistan in a 100+ member global cohort spanning 30+ countries, leading data collection, team coordination, and stakeholder presentations for Project QALAM — an initiative on the transformative power of education.",
-      "Delivered 3 written project briefs covering education access, poverty alleviation, and environmental sustainability.",
+      "Selected to represent Pakistan in a 100+ member global cohort spanning 30+ countries, leading data collection, team coordination and stakeholder presentations for Project QALAM, an initiative on the transformative power of education.",
+      "Delivered 3 written project briefs on education access, poverty alleviation and environmental sustainability.",
     ],
   },
 ];
@@ -245,8 +290,8 @@ export const skillGroups = [
     group: "Finance & Valuation",
     skills: [
       "DCF / DDM / EV·EBITDA / P/E",
-      "3-Statement Financial Modeling",
-      "M&A Valuation & NWC Modeling",
+      "3-Statement Financial Modelling",
+      "M&A Valuation & NWC Modelling",
       "Comparable & Precedent Analysis",
       "Sensitivity & Scenario Analysis",
       "ESG Frameworks",
@@ -263,7 +308,7 @@ export const skillGroups = [
       "Power BI",
       "Advanced Excel",
       "Jupyter Notebook",
-      "N8n (Workflow Automation)",
+      "n8n (Workflow Automation)",
       "Supabase",
     ],
   },

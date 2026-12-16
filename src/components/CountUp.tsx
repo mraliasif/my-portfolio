@@ -10,6 +10,13 @@ interface CountUpProps {
   className?: string;
 }
 
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 /** Counts from 0 to `value` when scrolled into view (rAF-driven, eased). */
 export default function CountUp({
   value,
@@ -20,20 +27,14 @@ export default function CountUp({
   className,
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
+  // Reduced motion: show the final figure straight away, no count.
+  const [display, setDisplay] = useState(() =>
+    prefersReducedMotion() ? value : 0,
+  );
 
   useEffect(() => {
-    if (!inView) return;
-
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      setDisplay(value);
-      return;
-    }
+    if (!inView || prefersReducedMotion()) return;
 
     let raf = 0;
     const start = performance.now();

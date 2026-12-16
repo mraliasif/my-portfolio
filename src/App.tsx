@@ -1,29 +1,41 @@
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { MotionConfig } from "framer-motion";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";
+import ScrollProgress from "./components/ScrollProgress";
 import Skills from "./components/Skills";
 import Stats from "./components/Stats";
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-[#FDF6E3] text-[#0A0A0A]">
-      <Nav />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-paper text-ink">
+        {/* soft light-green washes behind everything */}
+        <div className="ambient" aria-hidden>
+          <span className="ambient-a" />
+          <span className="ambient-b" />
+          <span className="ambient-c" />
+        </div>
 
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Contact />
-      </main>
+        <ScrollProgress />
+        <Nav />
 
-      <SpeedInsights />
-    </div>
+        <main className="relative z-10">
+          <Hero />
+          <Stats />
+          <About />
+          <Projects />
+          <Experience />
+          <Skills />
+          <Contact />
+        </main>
+
+        <SpeedInsights />
+      </div>
+    </MotionConfig>
   );
 }

@@ -129,7 +129,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 // theme
 (function(){const t=get("cfa1site:theme",null);if(t)document.documentElement.dataset.theme=t;
-document.getElementById("theme").onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const nx=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=nx;try{localStorage.setItem("cfa1site:theme",JSON.stringify(nx))}catch(e){}}})();
+document.getElementById("theme").onclick=()=>{const cur=document.documentElement.dataset.theme||"light";const nx=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=nx;try{localStorage.setItem("cfa1site:theme",JSON.stringify(nx))}catch(e){}}})();
 
 let total=0,totalDone=0,best=null;
 for(const b of BOOKS){

@@ -1,129 +1,93 @@
-import { motion, type Variants } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Download, LineChart } from "lucide-react";
-import { profile } from "../data/content";
-import HeroCanvas from "./HeroCanvas";
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-};
+import { motion } from "framer-motion";
+import { ArrowUpRight, Download } from "lucide-react";
+import { education, profile } from "../data/content";
+import { drawLine, fadeUp, lineReveal, stagger } from "../lib/motion";
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden"
-    >
-      <HeroCanvas />
-
-      {/* moving dotted background */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="dot-field" />
-        <div
-          className="dot-color left-[8%] top-[18%] h-2.5 w-2.5 bg-yellow-400"
-          style={{ animationDelay: "0s" }}
-        />
-        <div
-          className="dot-color left-[22%] top-[62%] h-2 w-2 bg-lime-400"
-          style={{ animationDelay: "-4s" }}
-        />
-        <div
-          className="dot-color left-[55%] top-[14%] h-3 w-3 bg-orange-400"
-          style={{ animationDelay: "-8s" }}
-        />
-        <div
-          className="dot-color left-[72%] top-[48%] h-2 w-2 bg-yellow-300"
-          style={{ animationDelay: "-2s" }}
-        />
-        <div
-          className="dot-color left-[86%] top-[26%] h-2.5 w-2.5 bg-lime-300"
-          style={{ animationDelay: "-6s" }}
-        />
-        <div
-          className="dot-color left-[42%] top-[80%] h-2 w-2 bg-orange-300"
-          style={{ animationDelay: "-10s" }}
-        />
-      </div>
-
-      {/* bold neobrutal shapes behind the text */}
-      <div
-        className="pointer-events-none absolute -left-32 top-1/4 h-[360px] w-[360px] rounded-full border-2 border-[#0A0A0A] bg-yellow-300"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-24 top-[8%] h-[320px] w-[320px] rounded-full border-2 border-[#0A0A0A] bg-lime-300"
-        aria-hidden
-      />
+    <section id="top" className="relative overflow-hidden">
+      <div className="hero-texture" aria-hidden />
 
       <motion.div
-        variants={container}
+        variants={stagger(0.11, 0.15)}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto w-full max-w-6xl px-6 text-center sm:px-10"
+        className="relative mx-auto flex min-h-[calc(100svh-9.5rem)] max-w-6xl flex-col justify-center px-6 pb-16 pt-36 sm:px-10 sm:pb-20 sm:pt-40"
       >
-        <motion.p
-          variants={item}
-          className="font-mono text-xs font-bold tracking-[0.35em] text-orange-600 sm:text-sm"
+        <motion.div
+          variants={fadeUp}
+          className="flex flex-wrap items-center gap-x-4 gap-y-2"
         >
-          {"// "}Aspiring Investment Banker
-        </motion.p>
+          <span className="eyebrow text-accent">{profile.kicker}</span>
+          <motion.span
+            variants={drawLine}
+            className="hidden h-px w-10 origin-left bg-line-strong sm:block"
+            aria-hidden
+          />
+          <span className="eyebrow">{profile.location}</span>
+        </motion.div>
 
+        {/* each line sits in a clipping mask and rises into place; the padding
+            keeps ascenders and the italic overhang from being cut off */}
         <motion.h1
-          variants={item}
-          className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl"
+          variants={stagger(0.14)}
+          aria-label={profile.name}
+          className="display mt-8 text-[clamp(3.1rem,14.5vw,8.75rem)] leading-[0.98] tracking-[-0.03em]"
         >
-          <span className="text-[#0A0A0A]">Muhammad</span>
-          <br />
-          <span className="text-gradient">Ali Raza</span>
+          <span
+            className="-mt-[0.12em] -ml-[0.08em] block overflow-hidden pt-[0.12em] pb-[0.06em] pl-[0.08em]"
+            aria-hidden
+          >
+            <motion.span variants={lineReveal} className="block">
+              {profile.firstName}
+            </motion.span>
+          </span>
+          <span
+            className="-mt-[0.12em] -mb-[0.2em] -ml-[0.08em] block overflow-hidden pt-[0.12em] pb-[0.2em] pl-[0.08em]"
+            aria-hidden
+          >
+            <motion.em variants={lineReveal} className="block">
+              {profile.lastName}
+            </motion.em>
+          </span>
         </motion.h1>
 
-        <motion.p
-          variants={item}
-          className="mx-auto mt-6 max-w-xl text-lg font-medium text-[#0A0A0A]/60 sm:text-xl"
-        >
-          {profile.role}
-        </motion.p>
-
         <motion.div
-          variants={item}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          variants={fadeUp}
+          className="mt-10 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16"
         >
-          <a
-            href="https://indicators.alirazaasif.site"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pill-primary px-8!"
-          >
-            <LineChart className="h-4 w-4" />
-            PSX Indicators
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <a
-            href={profile.resumeHref}
-            download={profile.resumeFileName}
-            className="pill-ghost px-8!"
-          >
-            <Download className="h-4 w-4" />
-            Resume
-          </a>
-        </motion.div>
-      </motion.div>
+          <p className="max-w-xl text-lg leading-relaxed text-ink-2 sm:text-xl sm:leading-relaxed">
+            {profile.intro}
+          </p>
 
-      <motion.a
-        href="#about"
-        aria-label="Scroll to about section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[#0A0A0A]/40 transition-colors hover:text-[#0A0A0A]/80"
-      >
-        <ChevronDown className="h-6 w-6 animate-bounce" />
-      </motion.a>
+          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <a
+              href={profile.indicatorsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              PSX Indicators
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
+            <a
+              href={profile.resumeHref}
+              download={profile.resumeFileName}
+              className="btn btn-secondary"
+            >
+              <Download className="h-4 w-4" aria-hidden />
+              Résumé
+            </a>
+          </div>
+        </motion.div>
+
+        <motion.p
+          variants={fadeUp}
+          className="eyebrow mt-12 border-t border-line pt-5 leading-relaxed"
+        >
+          {education.degree} · IBA Karachi · {education.designation}
+        </motion.p>
+      </motion.div>
     </section>
   );
 }

@@ -1,18 +1,25 @@
-## Overview
+# Muhammad Ali Raza — Portfolio
 
-This project uses the following tech stack:
-- Vite
-- Typescript
-- React Router v7 (all imports from `react-router` instead of `react-router-dom`)
-- React 19 (for frontend components)
-- Tailwind v4 (for styling)
-- Shadcn UI (for UI components library)
-- Lucide Icons (for icons)
-- Convex (for backend & database)
-- Convex Auth (for authentication)
-- Framer Motion (for animations)
-- Three js (for 3d models)
+Single-page portfolio plus a static CFA Level I study companion.
 
-All relevant files live in the 'src' directory.
+## Stack
 
-Use bun for the package manager.
+- Vite + React 19 + TypeScript
+- Tailwind CSS v4 (theme tokens live in `src/index.css`)
+- Framer Motion for scroll reveals
+- Lucide icons
+
+## Where things live
+
+- `src/data/content.ts` — every piece of copy, link and number on the page
+- `src/components/` — one file per section (Nav, Hero, Stats, About, Projects, Experience, Skills, Contact)
+- `public/cfa/` — the CFA companion (static HTML); `public/cfa/theme.css` skins it to match the portfolio
+- `public/resume.pdf` — the résumé the download buttons serve
+
+## Commands
+
+```
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check, then build to dist/
+```

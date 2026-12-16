@@ -1,119 +1,88 @@
-import { motion, type Variants } from "framer-motion";
-import { GraduationCap, Medal } from "lucide-react";
+import { motion } from "framer-motion";
 import { education } from "../data/content";
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } },
-};
+import { fadeUp, inView, stagger } from "../lib/motion";
+import SectionHeader from "./SectionHeader";
 
 export default function About() {
   return (
-    <motion.section
-      id="about"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="relative scroll-mt-28 py-24 sm:py-32"
-    >
-      <div className="dot-field-soft" aria-hidden />
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[300px] w-[520px] -translate-x-1/2 rounded-full border-2 border-[#0A0A0A] bg-yellow-200"
-        aria-hidden
-      />
-      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-          >
+    <section id="about" className="scroll-mt-20 py-24 sm:py-36">
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div>
+            <SectionHeader index="01" label="About & Education">
+              Foundations in <em>finance</em>, trained to question numbers.
+            </SectionHeader>
             <motion.p
               variants={fadeUp}
-              className="font-mono text-xs font-bold tracking-[0.3em] text-orange-600"
+              initial="hidden"
+              whileInView="show"
+              viewport={inView}
+              className="mt-8 max-w-lg text-lg leading-relaxed text-ink-2"
             >
-              01 — About &amp; Education
+              I study accounting and finance at IBA Karachi and am charting a
+              path into equity research through the CFA program. Coursework in
+              modelling, M&amp;A, security analysis and reporting sits
+              alongside hands-on leadership in the campus finance community.
             </motion.p>
-            <motion.h2
-              variants={fadeUp}
-              className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl"
-            >
-              Foundations in <span className="text-gradient">finance</span>,
-              trained to question numbers.
-            </motion.h2>
-            <motion.p
-              variants={fadeUp}
-              className="mt-6 leading-relaxed font-medium text-[#0A0A0A]/60"
-            >
-              Accounting &amp; finance student at IBA Karachi, charting a path
-              into equity research through the CFA program — coursework in
-              modelling, M&amp;A, security analysis and reporting, plus
-              hands-on leadership in the campus finance community.
-            </motion.p>
-          </motion.div>
+          </div>
 
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            className="glass rounded-xl p-7 sm:p-9"
+            viewport={inView}
+            className="card p-7 sm:p-10"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-display text-xl font-bold text-[#0A0A0A]">
-                  {education.school}
-                </p>
-                <p className="mt-1 font-medium text-[#0A0A0A]/60">{education.degree}</p>
-              </div>
-              <span className="shrink-0 rounded-lg border-2 border-[#0A0A0A] bg-orange-300 px-3 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#0A0A0A] shadow-[2px_2px_0_0_#0A0A0A]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="eyebrow">Education</span>
+              <span className="rounded-full bg-accent-soft px-3 py-1.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-accent">
                 {education.designation}
               </span>
             </div>
 
-            <div className="mt-6 flex items-center gap-2 font-mono text-sm font-bold text-orange-600">
-              <GraduationCap className="h-4 w-4" />
-              {education.period}
-            </div>
-            <p className="mt-1 font-mono text-xs font-medium text-[#0A0A0A]/40">
-              {education.graduation}
-            </p>
+            <h3 className="display mt-6 text-2xl leading-[1.15] sm:text-3xl">
+              {education.school}
+            </h3>
+            <p className="mt-3 text-ink-2">{education.degree}</p>
 
-            <p className="mt-8 font-mono text-[11px] font-bold tracking-[0.25em] text-[#0A0A0A]/40">
-              COURSEWORK
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <dl className="mt-7 grid grid-cols-2 border-y border-line">
+              <div className="py-4 pr-4">
+                <dt className="eyebrow">Period</dt>
+                <dd className="mt-1.5 text-sm text-ink">{education.period}</dd>
+              </div>
+              <div className="border-l border-line py-4 pl-5">
+                <dt className="eyebrow">Graduating</dt>
+                <dd className="mt-1.5 text-sm text-ink">May 2027 (expected)</dd>
+              </div>
+            </dl>
+
+            <p className="eyebrow mt-8">Coursework</p>
+            <motion.ul
+              variants={stagger(0.05, 0.3)}
+              className="mt-4 flex flex-wrap gap-2"
+            >
               {education.coursework.map((course) => (
-                <span key={course} className="chip">
+                <motion.li key={course} variants={fadeUp} className="tag">
                   {course}
-                </span>
+                </motion.li>
               ))}
-            </div>
+            </motion.ul>
 
-            <p className="mt-8 font-mono text-[11px] font-bold tracking-[0.25em] text-[#0A0A0A]/40">
-              ACTIVITIES
-            </p>
-            <ul className="mt-3 space-y-3">
+            <p className="eyebrow mt-8">Activities</p>
+            <ul className="mt-2">
               {education.activities.map((activity) => (
                 <li
-                  key={activity}
-                  className="flex items-start gap-3 text-sm font-medium text-[#0A0A0A]/70"
+                  key={activity.org}
+                  className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-3.5 last:border-b-0 last:pb-0"
                 >
-                  <Medal className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
-                  {activity}
+                  <span className="text-[0.95rem] text-ink">{activity.role}</span>
+                  <span className="text-sm text-ink-3">{activity.org}</span>
                 </li>
               ))}
             </ul>
           </motion.div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
