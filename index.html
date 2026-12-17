@@ -6,8 +6,8 @@
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A0B0D" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f7f4ec" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="description"
     content="Muhammad Ali Raza — accounting and finance student at IBA Karachi, CFA Level I candidate, writing equity research and building valuation models." />
   <meta property="og:type" content="website" />
@@ -15,8 +15,22 @@
   <meta property="og:description"
     content="Equity research, valuation models and PSX Indicators, a market intelligence workspace for Pakistan's markets." />
   <title>Muhammad Ali Raza — Finance · Equity Research · CFA</title>
-  <!-- paint the page dark before the stylesheet arrives -->
-  <style>html { background: #0a0b0d; }</style>
+  <!-- paint the page in the right theme before the stylesheet arrives: light
+       unless the reader switched on dark (the same setting as /cfa) -->
+  <style>html { background: #f7f4ec; } html[data-theme="dark"] { background: #0a0b0d; }</style>
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        var value = JSON.parse(localStorage.getItem("cfa1site:theme"));
+        if (value === "light" || value === "dark") theme = value;
+      } catch (e) { /* no storage: stay light */ }
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a0b0d");
+      }
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

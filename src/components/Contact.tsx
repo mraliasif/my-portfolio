@@ -13,7 +13,7 @@ const channels = [
     external: true,
   },
   {
-    label: "Résumé",
+    label: "Resume",
     action: "Download PDF",
     href: profile.resumeHref,
     download: profile.resumeFileName,

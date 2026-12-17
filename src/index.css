@@ -1,7 +1,10 @@
 /* OBSIDIAN THEME — near-black surfaces, muted card borders and one signal
    accent, kept for active states, live indicators and calls to action.
    Every tint of the accent is mixed from --color-accent, so swapping that one
-   value re-colours the whole site. */
+   value re-colours the whole site.
+   The ivory light theme further down re-values the same tokens. Light is
+   what a first-time visitor sees: index.html sets data-theme="light" on
+   <html> unless the reader has switched to dark. */
 @import "tailwindcss";
 
 @theme {
@@ -28,6 +31,44 @@
     "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Values that are not Tailwind colours but still differ between themes. */
+:root {
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 24px 48px -32px rgba(0, 0, 0, 0.9);
+  --grid-line: rgba(233, 235, 238, 0.04);
+  --wash-1: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  --wash-2: color-mix(in srgb, var(--color-accent) 3%, transparent);
+  --panel-wash: color-mix(in srgb, var(--color-accent) 15%, transparent);
+}
+
+/* IVORY LIGHT THEME — the same palette as the CFA companion's light mode:
+   warm paper, near-white cards, dark ink and a deep green accent. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-obsidian: #f7f4ec;
+  --color-obsidian-2: #f1ede2;
+  --color-card: #fffdf8;
+  --color-card-2: #efebe0;
+  --color-ink: #17201b;
+  --color-ink-2: #4b554f;
+  --color-ink-3: #66706a;
+  --color-line: #dcd7ca;
+  --color-line-strong: #c3bdad;
+  --color-accent: #0f4c3a;
+  --color-accent-bright: #17694f;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 9%, #fffdf8);
+  --color-on-accent: #fffdf8;
+
+  --card-shadow:
+    0 1px 0 rgba(23, 32, 27, 0.02), 0 18px 40px -28px rgba(23, 32, 27, 0.28);
+  --grid-line: rgba(23, 32, 27, 0.05);
+  --wash-1: rgba(40, 135, 95, 0.2);
+  --wash-2: rgba(40, 135, 95, 0.07);
+  --panel-wash: rgba(40, 135, 95, 0.16);
 }
 
 @layer base {
@@ -232,9 +273,7 @@
     background: var(--color-card);
     border: 1px solid var(--color-line);
     border-radius: 1rem;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.035),
-      0 24px 48px -32px rgba(0, 0, 0, 0.9);
+    box-shadow: var(--card-shadow);
   }
   /* The lift itself is driven from the component (Framer owns the transform);
      this handles the edge, the shadow and the accent rule that draws in. */
@@ -293,8 +332,8 @@
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(to right, rgba(233, 235, 238, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(233, 235, 238, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size:
       72px 72px,
       72px 72px;
@@ -400,18 +439,18 @@
     position: absolute;
     border-radius: 9999px;
     will-change: transform;
+    background: radial-gradient(
+      closest-side,
+      var(--wash-1),
+      var(--wash-2) 55%,
+      transparent 74%
+    );
   }
   .ambient-a {
     right: -16vw;
     top: -26vw;
     width: max(64vw, 32rem);
     height: max(64vw, 32rem);
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent) 9%, transparent),
-      color-mix(in srgb, var(--color-accent) 3%, transparent) 55%,
-      transparent 74%
-    );
     animation: drift-a 22s ease-in-out infinite alternate;
   }
   .ambient-b {
@@ -419,12 +458,7 @@
     top: 34vh;
     width: max(56vw, 28rem);
     height: max(56vw, 28rem);
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent) 7%, transparent),
-      color-mix(in srgb, var(--color-accent) 2.5%, transparent) 55%,
-      transparent 74%
-    );
+    opacity: 0.8;
     animation: drift-b 28s ease-in-out infinite alternate;
   }
   .ambient-c {
@@ -432,12 +466,7 @@
     bottom: -30vw;
     width: max(50vw, 26rem);
     height: max(50vw, 26rem);
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-accent) 6%, transparent),
-      color-mix(in srgb, var(--color-accent) 2%, transparent) 55%,
-      transparent 74%
-    );
+    opacity: 0.67;
     animation: drift-c 34s ease-in-out infinite alternate;
   }
 
@@ -452,11 +481,58 @@
     pointer-events: none;
     background: radial-gradient(
       closest-side,
-      color-mix(in srgb, var(--color-accent) 15%, transparent),
+      var(--panel-wash),
       transparent 72%
     );
     will-change: transform;
     animation: drift-b 18s ease-in-out infinite alternate;
+  }
+
+  /* Dark / light switch in the nav bar: the CFA companion's half-moon, which
+     turns over when the light theme is on. On wide screens it is the height
+     of the CFA Companion button beside it. */
+  .theme-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    background: color-mix(in srgb, var(--color-card) 70%, transparent);
+    color: var(--color-ink);
+    font-size: 0.95rem;
+    line-height: 1;
+    transition:
+      background-color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft),
+      transform 0.6s var(--ease-soft);
+  }
+  @media (min-width: 768px) {
+    .theme-toggle {
+      width: 2rem;
+      height: 2rem;
+      font-size: 0.85rem;
+    }
+  }
+  .theme-toggle:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  .theme-toggle:active {
+    transform: scale(0.94);
+    transition-duration: 0.12s;
+  }
+  :root[data-theme="light"] .theme-toggle {
+    transform: rotate(180deg);
+  }
+  :root[data-theme="light"] .theme-toggle:hover {
+    transform: rotate(180deg) translateY(2px);
+  }
+  :root[data-theme="light"] .theme-toggle:active {
+    transform: rotate(180deg) scale(0.94);
   }
 }
 
@@ -516,7 +592,8 @@
   .tag,
   .card-hover,
   .card-hover::before,
-  .link-underline {
+  .link-underline,
+  .theme-toggle {
     transition: none;
   }
   .btn:hover,

@@ -72,7 +72,7 @@ export default function Hero() {
               className="btn btn-secondary"
             >
               <Download className="h-4 w-4" aria-hidden />
-              Résumé
+              Resume
             </a>
           </div>
         </motion.div>

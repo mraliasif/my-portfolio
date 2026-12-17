@@ -81,9 +81,17 @@ export interface Feature {
   text: string;
 }
 
+/**
+ * Adding a project: append an entry to `projects` with a `date` ("YYYY-MM").
+ * Everything except the featured (`wide`) panel becomes a card in the swipe
+ * deck, which sorts itself newest first, so the position in this array does
+ * not matter.
+ */
 export interface Project {
   title: string;
   tag: string;
+  /** When the work was finished, as "YYYY-MM". Orders the deck; printed on the card only when SHOW_DATES is on in ProjectDeck.tsx. */
+  date?: string;
   summary: string;
   features?: Feature[];
   metrics?: Metric[];
@@ -138,9 +146,13 @@ export const projects: Project[] = [
     cta: "Open PSX Indicators",
     wide: true,
   },
+  // PLACEHOLDER DATES: the six dates below only preserve the intended order
+  // (POL newest, Diwali oldest) and are not shown on the site. Replace each
+  // with the real month before turning on SHOW_DATES in ProjectDeck.tsx.
   {
     title: "Pakistan Oilfields Limited (POL)",
     tag: "Equity Research",
+    date: "2026-10",
     summary:
       "Institutional-grade initiation report covering industry structure, the regulatory environment and an 8-year forward outlook, FY2020–FY2027E. Four valuation methodologies triangulate to a price target with +1.5% upside.",
     metrics: [
@@ -153,6 +165,7 @@ export const projects: Project[] = [
   {
     title: "Fatima Fertilizers Limited",
     tag: "Equity Research",
+    date: "2026-05",
     summary:
       "A dynamic 3-statement model projecting 3-year performance, built on granular product-wise revenue build-ups (NP, CAN, DAP) and historical cost analysis to forecast margins.",
     metrics: [
@@ -165,6 +178,7 @@ export const projects: Project[] = [
   {
     title: "Abbott Laboratories",
     tag: "Capital Budgeting Analysis",
+    date: "2025-12",
     summary:
       "A review of Abbott Labs Ltd's financials: a WACC of 8% and a beta of 1.1 frame the company's investment risk, financial stability and shareholder value.",
     metrics: [
@@ -177,6 +191,7 @@ export const projects: Project[] = [
   {
     title: "FFBL / FFC Merger Analysis",
     tag: "M&A Modelling",
+    date: "2025-05",
     summary:
       "Five-scenario DCF for the proposed FFBL–FFC merger. Implied enterprise value of PKR 66.5Bn and a target price of PKR 48, with granular NWC modelling and a PKR 118Bn terminal value at a 4x EV/EBITDA exit multiple.",
     metrics: [
@@ -189,6 +204,7 @@ export const projects: Project[] = [
   {
     title: "Tesla ESG Scoring Framework",
     tag: "ESG & Quantitative",
+    date: "2024-12",
     summary:
       "A proprietary 29-indicator ESG framework across 3 pillars, benchmarking 5 global automakers through min-max normalisation. An OLS regression on ~25 firm-year observations quantifies the correlation between ESG and financial performance.",
     metrics: [
@@ -201,6 +217,7 @@ export const projects: Project[] = [
   {
     title: "Diwali Dataset Dashboard",
     tag: "Power BI Dashboard",
+    date: "2024-06",
     summary:
       "An interactive dashboard of charts and diagrams, built after cleaning and analysing the Diwali dataset to support data-driven decisions.",
     metrics: [

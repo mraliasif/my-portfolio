@@ -1,9 +1,9 @@
 /* Obsidian theme matched to the portfolio: near-black surfaces, muted card
    borders and one signal-green accent. Content and layout are untouched; this
    file only re-tokens the pages and refines the type.
-   Dark is the default whatever the OS prefers, to match the portfolio; the
-   ivory light theme applies only when the reader switches it on with the
-   page's own toggle.
+   The ivory light theme is the default whatever the OS prefers, to match
+   the portfolio (site.js sets data-theme="light"); dark applies only when
+   the reader switches it on with the page's own toggle.
    The accent is the only saturated colour. Topics and books that need to be
    told apart get quiet steel, sand and mauve tints, so the accent still reads
    as "you are here". Right / wrong / caution keep their own alert colours. */

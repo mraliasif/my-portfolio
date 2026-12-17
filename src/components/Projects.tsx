@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../data/content";
-import { ease, fadeUp, inView, slideIn, stagger } from "../lib/motion";
+import { fadeUp, inView, slideIn, stagger } from "../lib/motion";
+import ProjectDeck from "./ProjectDeck";
 import SectionHeader from "./SectionHeader";
 
 /** Flagship product: full-width obsidian panel with an accent beam circling its edge. */
@@ -96,77 +97,14 @@ function FeaturedProject({ project }: { project: Project }) {
   );
 }
 
-/** Research write-up: the whole card is the link. */
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-      transition={{ duration: 0.8, delay: (index % 2) * 0.1, ease }}
-      whileHover={{ y: -5, transition: { duration: 0.35, ease } }}
-      className="card card-hover spot group flex flex-col p-7 sm:p-9"
-    >
-      <div className="flex items-center justify-between gap-4">
-        <span className="eyebrow">{project.tag}</span>
-        <span className="eyebrow text-ink-3/70!" aria-hidden>
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-
-      <h3 className="display mt-6 text-2xl leading-[1.15] sm:text-[1.75rem]">
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="after:absolute after:inset-0 after:rounded-2xl after:content-['']"
-        >
-          {project.title}
-        </a>
-      </h3>
-
-      <p className="mt-4 text-[0.95rem] leading-relaxed text-ink-2">
-        {project.summary}
-      </p>
-
-      {/* pinned to the card's foot so figures line up across a row */}
-      <div className="mt-auto pt-8">
-        {project.metrics && (
-          <dl className="grid grid-cols-3 border-t border-line pt-6">
-            {project.metrics.map((metric, i) => (
-              <div
-                key={metric.label}
-                className={i > 0 ? "border-l border-line pl-4 sm:pl-5" : "pr-2"}
-              >
-                <dd className="font-display text-xl leading-none text-ink sm:text-2xl">
-                  {metric.value}
-                </dd>
-                <dt className="mt-2 min-h-[2.4em] text-[0.625rem] font-semibold uppercase leading-snug tracking-[0.12em] text-ink-3">
-                  {metric.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <p className="flex items-center gap-1.5 pt-6 text-sm font-medium text-accent">
-          <span className="link-underline pb-0.5">
-            {project.cta ?? "Read the report"}
-          </span>
-          <ArrowUpRight
-            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            aria-hidden
-          />
-        </p>
-      </div>
-    </motion.article>
-  );
-}
+// Newest first. `date` is "YYYY-MM", so comparing the strings orders by time;
+// the sort is stable, so undated or same-month entries keep their content.ts order.
+const featured = projects.filter((project) => project.wide);
+const research = projects
+  .filter((project) => !project.wide)
+  .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 
 export default function Projects() {
-  const featured = projects.filter((project) => project.wide);
-  const research = projects.filter((project) => !project.wide);
-
   return (
     <section id="projects" className="scroll-mt-20 py-24 sm:py-36">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
@@ -178,12 +116,10 @@ export default function Projects() {
           {featured.map((project) => (
             <FeaturedProject key={project.title} project={project} />
           ))}
+        </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {research.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
-            ))}
-          </div>
+        <div className="mt-16 sm:mt-24">
+          <ProjectDeck projects={research} />
         </div>
       </div>
     </section>

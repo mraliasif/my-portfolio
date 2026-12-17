@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cfaHref, navLinks } from "../data/content";
 import { ease } from "../lib/motion";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -83,6 +84,9 @@ export default function Nav() {
             </a>
           </li>
         </ul>
+
+        {/* last in the row on wide screens, beside the menu button on phones */}
+        <ThemeToggle className="mr-2 md:mr-0 md:ml-6" />
 
         <button
           type="button"

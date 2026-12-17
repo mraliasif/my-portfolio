@@ -1,5 +1,5 @@
 /* Shared behaviour for every CFA companion page:
-   - one dark/light setting (dark unless the reader picks light) remembered
+   - one dark/light setting (light unless the reader picks dark) remembered
      across the home page and all four books
    - a reading-progress line at the top of the page
    - entry animations (switched off when the reader prefers reduced motion)
@@ -47,7 +47,7 @@
     }
   }
 
-  apply(saved() || "dark");
+  apply(saved() || "light");
   if (!reduce) root.classList.add("enter-on");
 
   /* The toggle sits in the sidebar on wide screens and in the top bar on
@@ -61,7 +61,7 @@
 
   /* keep other open tabs in step */
   window.addEventListener("storage", function (event) {
-    if (event.key === KEY) apply(saved() || "dark");
+    if (event.key === KEY) apply(saved() || "light");
   });
 
   /* ---------- cursor spotlight on cards (mouse and pen only) ---------- */
@@ -99,7 +99,7 @@
   }
 
   ready(function () {
-    apply(root.getAttribute("data-theme") || "dark");
+    apply(root.getAttribute("data-theme") || "light");
 
     /* ---------- reading-progress line ---------- */
     var bar = document.createElement("div");

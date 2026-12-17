@@ -14,7 +14,7 @@ Single-page portfolio plus a static CFA Level I study companion.
 - `src/data/content.ts` — every piece of copy, link and number on the page
 - `src/components/` — one file per section (Nav, Hero, Stats, About, Projects, Experience, Skills, Contact)
 - `public/cfa/` — the CFA companion (static HTML); `public/cfa/theme.css` skins it to match the portfolio
-- `public/resume.pdf` — the résumé the download buttons serve
+- `public/resume.pdf` — the resume the download buttons serve
 
 ## Commands
 
