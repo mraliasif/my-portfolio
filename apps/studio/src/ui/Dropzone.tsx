@@ -74,19 +74,19 @@ export function Dropzone() {
     <div
       className={cx(
         'card relative grid place-items-center overflow-hidden px-6 py-10 text-center sm:py-14',
-        'border-dashed !border-white/15',
+        'border-dashed !border-fg/15',
       )}
     >
       <Reels idle className="mb-7 h-20 sm:h-24" />
       {loading ? (
         <div className="grid min-h-[124px] place-items-center content-center gap-3" role="status">
-          <LoaderCircle className="animate-spin text-violet" />
-          <p className="text-mist-50">{loading}</p>
+          <LoaderCircle className="animate-spin text-accent" />
+          <p className="text-ink">{loading}</p>
         </div>
       ) : (
         <div className="grid min-h-[124px] justify-items-center">
-          <h2 className="text-lg font-semibold text-mist-50">Drop a song here</h2>
-          <p className="mt-1 text-mist-400">MP3, WAV, M4A, FLAC, OGG or Opus, up to 500 MB</p>
+          <h2 className="text-lg font-semibold text-ink">Drop a song here</h2>
+          <p className="mt-1 text-ink-3">MP3, WAV, M4A, FLAC, OGG or Opus, up to 500 MB</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <BrowseButton className="btn btn-primary h-10 px-5">
               <FolderOpen size={17} /> Browse files

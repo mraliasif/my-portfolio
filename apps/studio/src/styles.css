@@ -1,24 +1,77 @@
+/* The portfolio's theme: obsidian surfaces and one green accent in dark,
+   ivory paper and a deep green accent in light. Token names and values match
+   the portfolio's src/index.css. Light is what a first-time visitor sees:
+   index.html sets data-theme="light" on <html> unless the reader has switched
+   to dark, using the same saved setting as the rest of the site. */
 @import 'tailwindcss';
 
-@theme {
-  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
+/* static: canvases read these at run time, so keep the ones no class uses. */
+@theme static {
+  /* Two families, as on the portfolio: Bricolage Grotesque for headlines and
+     figures, Poppins for body text and labels. */
+  --font-display: 'Bricolage Grotesque Variable', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --color-ink-950: #0d0c11;
-  --color-ink-900: #121118;
-  --color-ink-850: #18171f;
-  --color-ink-800: #201e29;
-  --color-ink-700: #2c2a38;
-  --color-ink-600: #3d3a4d;
-  --color-mist-50: #f1eff8;
-  --color-mist-200: #cbc7da;
-  --color-mist-400: #9c98ae;
-  --color-violet: #a591ff;
-  --color-iris: #7a63ea;
-  --color-dusk: #7396dd;
+  --color-obsidian: #0a0b0d;
+  --color-obsidian-2: #0e1012;
+  --color-card: #121417;
+  --color-card-2: #171a1e;
+  --color-ink: #e9ebee;
+  --color-ink-2: #a4aab3;
+  --color-ink-3: #7c838d;
+  --color-line: #20242a;
+  --color-line-strong: #343a42;
+  --color-accent: #3ddc97;
+  --color-accent-bright: #6aecb4;
+  --color-on-accent: #04140d;
+
+  /* The studio's own additions, in the same palette. */
+  --color-accent-deep: #27a872; /* switches and slider knobs */
+  --color-sage: #60ab92; /* ambient sounds, the quiet end of meters */
+  --color-tape: #12392b;
+  --color-tape-edge: #1f7a55;
+  --color-knob: #e9ebee;
+  --color-fg: #ffffff; /* base for faint overlays and hairlines */
   --color-rose: #f09ab0;
 
   --radius-card: 16px;
+}
+
+:root {
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.035), 0 24px 48px -32px rgb(0 0 0 / 0.9);
+  --wash-1: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  --wash-2: color-mix(in srgb, var(--color-accent) 4%, transparent);
+  --glow: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-obsidian: #f7f4ec;
+  --color-obsidian-2: #f1ede2;
+  --color-card: #fffdf8;
+  --color-card-2: #efebe0;
+  --color-ink: #17201b;
+  --color-ink-2: #4b554f;
+  --color-ink-3: #66706a;
+  --color-line: #dcd7ca;
+  --color-line-strong: #c3bdad;
+  --color-accent: #0f4c3a;
+  --color-accent-bright: #17694f;
+  --color-on-accent: #fffdf8;
+
+  --color-accent-deep: #17694f;
+  --color-sage: #4f8f79;
+  --color-tape: #2f6a56;
+  --color-tape-edge: #0f4c3a;
+  --color-knob: #fffdf8;
+  --color-fg: #17201b;
+  --color-rose: #b4233c;
+
+  --card-shadow: 0 1px 0 rgb(23 32 27 / 0.02), 0 18px 40px -28px rgb(23 32 27 / 0.28);
+  --wash-1: rgb(40 135 95 / 0.2);
+  --wash-2: rgb(40 135 95 / 0.08);
+  --glow: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 @layer base {
@@ -26,18 +79,22 @@
     color-scheme: dark;
   }
   html {
-    background: var(--color-ink-950);
-    scrollbar-color: var(--color-ink-600) transparent;
+    background: var(--color-obsidian);
+    scrollbar-color: var(--color-line-strong) transparent;
   }
   body {
-    @apply font-sans text-mist-200 antialiased;
+    @apply font-sans text-ink-2 antialiased;
     font-size: 14px;
     line-height: 1.5;
     min-height: 100dvh;
     background:
-      radial-gradient(900px 520px at 62% -180px, rgb(122 99 234 / 0.17), transparent 70%),
-      radial-gradient(700px 460px at 8% 0%, rgb(83 116 190 / 0.09), transparent 70%), var(--color-ink-950);
+      radial-gradient(900px 520px at 62% -180px, var(--wash-1), transparent 70%),
+      radial-gradient(700px 460px at 8% 0%, var(--wash-2), transparent 70%), var(--color-obsidian);
     background-attachment: fixed;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
   button,
   [role='button'],
@@ -48,26 +105,29 @@
     cursor: not-allowed;
   }
   :focus-visible {
-    outline: 2px solid var(--color-violet);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 }
 
 @utility card {
-  background: var(--color-ink-850);
-  border: 1px solid rgb(255 255 255 / 0.055);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
 }
 
+/* Figures: Bricolage Grotesque, in fixed-width digits so a running clock does not jitter. */
 @utility readout {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 @utility btn {
@@ -76,20 +136,20 @@
   justify-content: center;
   gap: 8px;
   height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
+  padding: 0 16px;
+  border-radius: 999px;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--color-mist-200);
-  background: var(--color-ink-800);
-  border: 1px solid rgb(255 255 255 / 0.06);
+  color: var(--color-ink-2);
+  background: var(--color-card-2);
+  border: 1px solid var(--color-line);
   transition:
     background 160ms,
     color 160ms,
     border-color 160ms;
   &:hover:not(:disabled) {
-    background: var(--color-ink-700);
-    color: var(--color-mist-50);
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
   }
   &:disabled {
     opacity: 0.4;
@@ -97,14 +157,17 @@
 }
 
 @utility btn-primary {
-  color: #120e25;
-  background: var(--color-violet);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
   border-color: transparent;
   font-weight: 600;
-  box-shadow: 0 6px 24px -8px rgb(165 145 255 / 0.55);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent),
+    0 10px 30px -14px color-mix(in srgb, var(--color-accent) 65%, transparent);
   &:hover:not(:disabled) {
-    background: #b7a7ff;
-    color: #120e25;
+    background: var(--color-accent-bright);
+    border-color: transparent;
+    color: var(--color-on-accent);
   }
 }
 
@@ -114,17 +177,43 @@
   width: 36px;
   height: 36px;
   flex: none;
-  border-radius: 10px;
-  color: var(--color-mist-400);
+  border-radius: 999px;
+  color: var(--color-ink-3);
   transition:
     background 160ms,
     color 160ms;
   &:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.06);
-    color: var(--color-mist-50);
+    background: color-mix(in srgb, var(--color-fg) 6%, transparent);
+    color: var(--color-ink);
   }
   &:disabled {
     opacity: 0.35;
+  }
+}
+
+/* Dark / light switch: the portfolio's half-moon, which turns over in light mode. */
+@utility theme-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line-strong);
+  background: color-mix(in srgb, var(--color-card) 70%, transparent);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  line-height: 1;
+  transition:
+    border-color 300ms,
+    color 300ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  :root[data-theme='light'] & {
+    transform: rotate(180deg);
   }
 }
 
@@ -144,9 +233,9 @@
   border-radius: 4px;
   background: linear-gradient(
     to right,
-    var(--color-ink-700) var(--a),
-    var(--lit, var(--color-violet)) var(--a) var(--b),
-    var(--color-ink-700) var(--b)
+    var(--color-line) var(--a),
+    var(--lit, var(--color-accent)) var(--a) var(--b),
+    var(--color-line) var(--b)
   );
 }
 .slider::-moz-range-track {
@@ -154,9 +243,9 @@
   border-radius: 4px;
   background: linear-gradient(
     to right,
-    var(--color-ink-700) var(--a),
-    var(--lit, var(--color-violet)) var(--a) var(--b),
-    var(--color-ink-700) var(--b)
+    var(--color-line) var(--a),
+    var(--lit, var(--color-accent)) var(--a) var(--b),
+    var(--color-line) var(--b)
   );
 }
 .slider::-webkit-slider-thumb {
@@ -165,34 +254,34 @@
   height: 16px;
   margin-top: -6px;
   border-radius: 50%;
-  background: var(--color-mist-50);
-  border: 4px solid var(--knob, var(--color-iris));
-  box-shadow: 0 0 0 0 rgb(165 145 255 / 0);
+  background: var(--color-knob);
+  border: 4px solid var(--knob, var(--color-accent-deep));
+  box-shadow: 0 0 0 0 transparent;
   transition: box-shadow 160ms;
 }
 .slider::-moz-range-thumb {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-mist-50);
-  border: 4px solid var(--knob, var(--color-iris));
+  background: var(--color-knob);
+  border: 4px solid var(--knob, var(--color-accent-deep));
 }
 .slider:hover::-webkit-slider-thumb,
 .slider:active::-webkit-slider-thumb {
-  box-shadow: 0 0 0 6px rgb(165 145 255 / 0.16);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 .slider:focus-visible {
   outline: none;
 }
 .slider:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px var(--color-violet);
+  box-shadow: 0 0 0 3px var(--color-accent);
 }
 .slider:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px var(--color-violet);
+  box-shadow: 0 0 0 3px var(--color-accent);
 }
 .is-off .slider {
-  --lit: var(--color-ink-600);
-  --knob: var(--color-ink-600);
+  --lit: var(--color-line-strong);
+  --knob: var(--color-line-strong);
 }
 
 .strip {
@@ -203,7 +292,7 @@
 }
 
 dialog::backdrop {
-  background: rgb(8 7 12 / 0.72);
+  background: rgb(0 0 0 / 0.6);
   backdrop-filter: blur(4px);
 }
 

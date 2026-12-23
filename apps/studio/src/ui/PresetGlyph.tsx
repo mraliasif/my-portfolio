@@ -37,7 +37,7 @@ export function PresetGlyph({ settings: s, className }: { settings: Settings; cl
         width={2.6}
         height={h}
         rx={1.3}
-        fill={k ? '#a591ff' : dark > 0.4 ? '#7f8fc4' : '#b9aaff'}
+        className={k ? 'fill-accent' : dark > 0.4 ? 'fill-sage' : 'fill-accent-bright'}
         opacity={k ? 0.25 + 0.55 * trail : 1 - dark * 0.3}
       />,
     );
@@ -47,10 +47,10 @@ export function PresetGlyph({ settings: s, className }: { settings: Settings; cl
       {Array.from({ length: Math.min(3, beds) * 9 }, (_, i) => {
         const x = rng.next() * W;
         const y = rng.next() * (H - 9);
-        return <line key={i} x1={x} y1={y} x2={x - 2.6} y2={y + 8} stroke="#7396dd" strokeOpacity=".5" strokeLinecap="round" />;
+        return <line key={i} x1={x} y1={y} x2={x - 2.6} y2={y + 8} className="stroke-sage" strokeOpacity=".5" strokeLinecap="round" />;
       })}
       {Array.from({ length: s.lofi.on ? Math.round((s.lofi.crackle + s.lofi.hiss) / 6) : 0 }, (_, i) => (
-        <circle key={i} cx={rng.next() * W} cy={rng.next() * H} r={0.5 + rng.next() * 0.6} fill="#cbc7da" opacity=".5" />
+        <circle key={i} cx={rng.next() * W} cy={rng.next() * H} r={0.5 + rng.next() * 0.6} className="fill-ink-2" opacity=".5" />
       ))}
       {bars}
     </svg>

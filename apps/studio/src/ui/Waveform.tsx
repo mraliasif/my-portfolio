@@ -5,6 +5,7 @@ import { player, SAMPLE_RATE } from '../audio/player.ts';
 import { seek, timeScale, useStudio, type Track } from '../state/store.ts';
 import { useCanvas, useFrame } from './controls.tsx';
 import { clock } from './format.ts';
+import { fade, palette } from './theme.ts';
 
 const BAR = 3;
 const RULER = 22;
@@ -52,7 +53,8 @@ export function Waveform({ track }: { track: Track }) {
       const rel = (pos - v.start) / span;
       if (rel > 0.8 || rel < 0) v.start = clampStart(v.start + (pos - span * 0.35 - v.start) * (rel < 0 || rel > 1.05 ? 1 : 0.08));
     }
-    const key = `${pos.toFixed(0)}|${v.start.toFixed(0)}|${zoom}|${v.hover}|${w}|${h}|${scale}|${track.project.id}`;
+    const colors = palette();
+    const key = `${colors.theme}|${pos.toFixed(0)}|${v.start.toFixed(0)}|${zoom}|${v.hover}|${w}|${h}|${scale}|${track.project.id}`;
     if (key === v.key && !size.current.dirty) return;
     v.key = key;
     size.current.dirty = false;
@@ -85,8 +87,8 @@ export function Waveform({ track }: { track: Track }) {
 
     g.clearRect(0, 0, w, h);
     const lit = g.createLinearGradient(0, 0, w, 0);
-    lit.addColorStop(0, '#7396dd');
-    lit.addColorStop(1, '#a591ff');
+    lit.addColorStop(0, colors.sage);
+    lit.addColorStop(1, colors.accent);
     const draw = (from: number, to: number, fill: string | CanvasGradient) => {
       if (to <= from) return;
       g.save();
@@ -103,33 +105,33 @@ export function Waveform({ track }: { track: Track }) {
       g.restore();
     };
     draw(0, Math.min(w, px), lit);
-    draw(Math.max(0, px), w, '#484459');
+    draw(Math.max(0, px), w, colors['line-strong']);
 
     if (v.hover >= 0) {
       const hx = ((v.hover - v.start) / span) * w;
-      g.fillStyle = 'rgb(165 145 255 / 0.14)';
+      g.fillStyle = fade(colors.accent, 0.14);
       g.fillRect(Math.min(px, hx), 0, Math.abs(hx - px), H);
-      g.fillStyle = 'rgb(241 239 248 / 0.55)';
+      g.fillStyle = fade(colors.ink, 0.55);
       g.fillRect(hx, 0, 1, H);
       const label = clock(v.hover / SAMPLE_RATE / scale);
-      g.font = '11px "Martian Mono Variable", monospace';
+      g.font = '11px "Bricolage Grotesque Variable", sans-serif';
       const tw = g.measureText(label).width + 12;
       const tx = Math.max(0, Math.min(w - tw, hx - tw / 2));
-      g.fillStyle = '#2c2a38';
+      g.fillStyle = colors.line;
       g.beginPath();
       g.roundRect(tx, 2, tw, 20, 6);
       g.fill();
-      g.fillStyle = '#f1eff8';
+      g.fillStyle = colors.ink;
       g.fillText(label, tx + 6, 16);
     }
     if (px >= -1 && px <= w + 1) {
       const glow = g.createLinearGradient(px - 14, 0, px + 14, 0);
-      glow.addColorStop(0, 'rgb(165 145 255 / 0)');
-      glow.addColorStop(0.5, 'rgb(165 145 255 / 0.32)');
-      glow.addColorStop(1, 'rgb(165 145 255 / 0)');
+      glow.addColorStop(0, fade(colors.accent, 0));
+      glow.addColorStop(0.5, fade(colors.accent, 0.32));
+      glow.addColorStop(1, fade(colors.accent, 0));
       g.fillStyle = glow;
       g.fillRect(px - 14, 0, 28, H);
-      g.fillStyle = '#f1eff8';
+      g.fillStyle = colors.ink;
       g.fillRect(px - 0.75, 0, 1.5, H);
     }
 
@@ -137,14 +139,14 @@ export function Waveform({ track }: { track: Track }) {
     const secs = span / SAMPLE_RATE / scale;
     const step = NICE.find((x) => (x / secs) * w > 64) ?? 3600;
     const t0 = v.start / SAMPLE_RATE / scale;
-    g.font = '10px "Martian Mono Variable", monospace';
+    g.font = '10px "Bricolage Grotesque Variable", sans-serif';
     for (let t = Math.ceil(t0 / step) * step; t < t0 + secs; t += step) {
       const x = ((t - t0) / secs) * w;
-      g.fillStyle = '#3d3a4d';
+      g.fillStyle = colors['line-strong'];
       g.fillRect(x, H + 1, 1, 5);
       const label = step < 1 ? t.toFixed(step === 0.25 ? 2 : 1) : clock(t);
       if (x + g.measureText(label).width + 6 < w) {
-        g.fillStyle = '#9c98ae';
+        g.fillStyle = colors['ink-3'];
         g.fillText(label, x + 5, H + 14);
       }
     }
@@ -190,8 +192,8 @@ export function Waveform({ track }: { track: Track }) {
           seek(to);
         }}
       />
-      <div className="absolute top-1 right-1 flex items-center rounded-lg bg-ink-850/85">
-        {zoom > 1 && <span className="readout pl-2.5 text-[11px] text-mist-400">{zoom}×</span>}
+      <div className="absolute top-1 right-1 flex items-center rounded-lg bg-card/85">
+        {zoom > 1 && <span className="readout pl-2.5 text-[11px] text-ink-3">{zoom}×</span>}
         <button
           type="button"
           className="icon-btn size-8"

@@ -35,7 +35,7 @@ export function TimePanel() {
             onChange={(v) => setTop({ speed: v })}
             className="!text-[34px] leading-none font-medium"
           />
-          <span className="readout text-lg text-mist-400">×</span>
+          <span className="readout text-lg text-ink-3">×</span>
         </div>
         <button type="button" className="btn readout h-9 w-11 px-0 text-xs" onClick={() => nudge(0.005)} aria-label="Faster by 0.005">
           +
@@ -54,7 +54,7 @@ export function TimePanel() {
         format={(v) => `${fmtSpeed(v)} times`}
         onChange={(v) => setTop({ speed: v })}
       />
-      <div className="readout flex justify-between px-1 text-[10px] text-mist-400" aria-hidden="true">
+      <div className="readout flex justify-between px-1 text-[10px] text-ink-3" aria-hidden="true">
         {['0.5', '0.6', '0.7', '0.8', '0.9', '1.0'].map((t) => (
           <span key={t}>{t}</span>
         ))}
@@ -74,19 +74,19 @@ export function TimePanel() {
       </div>
       <div className="mt-3 flex items-center justify-between gap-4">
         <div>
-          <p className="text-[13px] text-mist-200">Preserve pitch</p>
-          <p className="text-xs text-mist-400">{preservePitch ? 'Slows down without going lower' : 'Pitch drops with speed, like tape'}</p>
+          <p className="text-[13px] text-ink-2">Preserve pitch</p>
+          <p className="text-xs text-ink-3">{preservePitch ? 'Slows down without going lower' : 'Pitch drops with speed, like tape'}</p>
         </div>
         <Switch on={preservePitch} onChange={(v) => setTop({ preservePitch: v })} label="Preserve pitch" />
       </div>
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-white/5 pt-3.5 text-xs">
+      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-fg/5 pt-3.5 text-xs">
         <div>
-          <dt className="text-mist-400">New length</dt>
-          <dd className="readout mt-0.5 text-[13px] text-mist-50">{frames ? clock(frames / SAMPLE_RATE / speed) : '–:––'}</dd>
+          <dt className="text-ink-3">New length</dt>
+          <dd className="readout mt-0.5 text-[13px] text-ink">{frames ? clock(frames / SAMPLE_RATE / speed) : '–:––'}</dd>
         </div>
         <div>
-          <dt className="text-mist-400">Sounds</dt>
-          <dd className="readout mt-0.5 text-[13px] text-mist-50">
+          <dt className="text-ink-3">Sounds</dt>
+          <dd className="readout mt-0.5 text-[13px] text-ink">
             {Math.abs(heard) < 0.05 ? 'In original key' : `${signed(heard)} st`}
           </dd>
         </div>
@@ -211,7 +211,7 @@ export function LofiPanel() {
       <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
         {LOFI.map((g) => (
           <div key={g.title}>
-            <h3 className="mb-2 text-[13px] font-semibold text-mist-50">{g.title}</h3>
+            <h3 className="mb-2 text-[13px] font-semibold text-ink">{g.title}</h3>
             <div className="grid gap-2.5">
               {g.items.map(([k, label, hint]) => (
                 <Slider key={k} label={label} hint={hint} value={l[k]} min={0} max={100} reset={0} format={(v) => (v ? pct(v) : 'Off')} onChange={(v) => set(k, v)} />
@@ -236,7 +236,7 @@ export function AmbientMixer({ wide }: { wide?: boolean }) {
       <div className="grid gap-9">
         {GROUPS.map((g) => (
           <section key={g} aria-label={g}>
-            <h2 className="mb-3 text-base font-semibold text-mist-50">{g}</h2>
+            <h2 className="mb-3 text-base font-semibold text-ink">{g}</h2>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {AMBIENT.filter((a) => a.group === g).map((a) => (
                 <AmbientTile key={a.id} info={a} />
@@ -265,7 +265,7 @@ export function AmbientMixer({ wide }: { wide?: boolean }) {
           ))}
         </div>
       ) : (
-        <p className="py-6 text-sm text-mist-400">Nothing in the mix yet. Pick a group and switch a sound on.</p>
+        <p className="py-6 text-sm text-ink-3">Nothing in the mix yet. Pick a group and switch a sound on.</p>
       )}
     </Panel>
   );

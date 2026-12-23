@@ -70,10 +70,35 @@ interface State {
 type Snapshot = { settings: Settings; presetId: string | null };
 
 const savedVolume = Number(localStorage.getItem('volume') ?? 0.85);
-const viewFromHash = (): View => VIEWS.find((v) => location.hash === `#${v}`) ?? 'home';
+
+// Each view has its own path under the folder the app is served from, such as
+// /studio/presets. A build with a relative base does not know its folder, so
+// it falls back to #links.
+const SLUGS: Record<View, string> = {
+  home: '',
+  studio: 'my-studio',
+  presets: 'presets',
+  ambient: 'ambient-sounds',
+  creations: 'my-creations',
+};
+const BASE = import.meta.env.BASE_URL.startsWith('/') ? import.meta.env.BASE_URL : null;
+const viewFromHash = () => VIEWS.find((v) => location.hash === `#${v}`);
+const viewFromUrl = (): View => {
+  if (BASE === null) return viewFromHash() ?? 'home';
+  const slug = location.pathname.slice(BASE.length).replace(/\/$/, '');
+  return VIEWS.find((v) => SLUGS[v] === slug) ?? 'home';
+};
+export const viewHref = (view: View) => (BASE === null ? `#${view}` : BASE + SLUGS[view]);
+
+function readView(): View {
+  // A #link saved before views had paths still opens the right view.
+  const old = BASE === null ? undefined : viewFromHash();
+  if (old) history.replaceState(null, '', viewHref(old));
+  return old ?? viewFromUrl();
+}
 
 export const useStudio = create<State>(() => ({
-  view: viewFromHash(),
+  view: readView(),
   tab: 'time',
   track: null,
   loading: null,
@@ -118,11 +143,14 @@ const wake = () =>
 // --- navigation ------------------------------------------------------------
 
 export function go(view: View) {
-  if (location.hash !== `#${view}`) location.hash = view;
+  if (viewFromUrl() !== view) {
+    if (BASE === null) location.hash = view;
+    else history.pushState(null, '', viewHref(view));
+  }
   set({ view });
   window.scrollTo({ top: 0 });
 }
-window.addEventListener('hashchange', () => set({ view: viewFromHash() }));
+window.addEventListener(BASE === null ? 'hashchange' : 'popstate', () => set({ view: readView() }));
 
 // --- engine sync -----------------------------------------------------------
 

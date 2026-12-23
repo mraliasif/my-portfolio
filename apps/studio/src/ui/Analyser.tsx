@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { player, SAMPLE_RATE } from '../audio/player.ts';
 import { useStudio } from '../state/store.ts';
 import { cx, useCanvas, useFrame } from './controls.tsx';
+import { fade, palette } from './theme.ts';
 
 const LO = 28;
 const HI = 18000;
@@ -49,6 +50,7 @@ export function Analyser() {
     const g = c.getContext('2d')!;
     const { w, h } = size.current;
     g.clearRect(0, 0, w, h);
+    const colors = palette();
     const st = player.status;
     const live = performance.now() > 0 && player.analyser;
     level.current = Math.max(live ? st.peak : 0, level.current - dt * 1.6);
@@ -60,7 +62,7 @@ export function Analyser() {
     if (limit.current) limit.current.style.opacity = hold.current > 0 ? '1' : '0.25';
 
     if (mode === 'scope') {
-      g.strokeStyle = '#a591ff';
+      g.strokeStyle = colors.accent;
       g.lineWidth = 1.5;
       g.beginPath();
       if (player.analyser) player.analyser.getFloatTimeDomainData(wave);
@@ -84,8 +86,8 @@ export function Analyser() {
     readBands(n, bands.current);
     const bw = w / n;
     const grad = g.createLinearGradient(0, h, 0, 0);
-    grad.addColorStop(0, '#48609a');
-    grad.addColorStop(1, '#a591ff');
+    grad.addColorStop(0, colors.sage);
+    grad.addColorStop(1, colors.accent);
     g.fillStyle = grad;
     g.beginPath();
     for (let i = 0; i < n; i++) {
@@ -93,7 +95,7 @@ export function Analyser() {
       g.roundRect(i * bw + 1, h - Math.max(1.5, v * (h - 4)), bw - 2, Math.max(1.5, v * (h - 4)), 1.5);
     }
     g.fill();
-    g.fillStyle = 'rgb(241 239 248 / 0.5)';
+    g.fillStyle = fade(colors.ink, 0.5);
     for (let i = 0; i < n; i++) {
       caps.current[i] = Math.max(bands.current[i], caps.current[i] - dt * 0.45);
       if (caps.current[i] > 0.02) g.fillRect(i * bw + 1, h - caps.current[i] * (h - 4) - 2, bw - 2, 1);
@@ -105,7 +107,7 @@ export function Analyser() {
     <div>
       <canvas ref={ref} className="block h-16 w-full" aria-label={mode === 'spectrum' ? 'Live spectrum' : 'Live waveform'} role="img" />
       <div className="mt-2.5 flex items-center gap-4">
-        <div className="flex rounded-lg bg-ink-900 p-0.5" role="group" aria-label="Visualizer">
+        <div className="flex rounded-lg bg-obsidian-2 p-0.5" role="group" aria-label="Visualizer">
           {(['spectrum', 'scope'] as const).map((m) => (
             <button
               key={m}
@@ -114,7 +116,7 @@ export function Analyser() {
               onClick={() => setMode(m)}
               className={cx(
                 'h-7 rounded-md px-2.5 text-xs transition-colors',
-                mode === m ? 'bg-ink-700 text-mist-50' : 'text-mist-400 hover:text-mist-50',
+                mode === m ? 'bg-line text-ink' : 'text-ink-3 hover:text-ink',
               )}
             >
               {m === 'spectrum' ? 'Spectrum' : 'Scope'}
@@ -122,16 +124,16 @@ export function Analyser() {
           ))}
         </div>
         <div className="flex flex-1 items-center gap-2.5" aria-hidden="true">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-900">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-obsidian-2">
             <div
               ref={meter}
-              className={cx('h-full origin-left rounded-full bg-linear-to-r from-dusk to-violet', !playing && 'opacity-80')}
+              className={cx('h-full origin-left rounded-full bg-linear-to-r from-sage to-accent', !playing && 'opacity-80')}
               style={{ transform: 'scaleX(0)' }}
             />
           </div>
           <span
             ref={limit}
-            className="readout text-[10px] text-violet opacity-25 transition-opacity"
+            className="readout text-[10px] text-accent opacity-25 transition-opacity"
             title="Lights when the limiter is holding back peaks. Lower the output if it stays on."
           >
             LIMIT

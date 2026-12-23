@@ -6,6 +6,7 @@ import type { Settings } from '../state/settings.ts';
 import { patch } from '../state/store.ts';
 import { readBands } from './Analyser.tsx';
 import { cx, useCanvas, useFrame } from './controls.tsx';
+import { fade, palette } from './theme.ts';
 import { hz, signed } from './format.ts';
 
 const W = 720;
@@ -63,8 +64,8 @@ export function EqGraph({ eq }: { eq: Settings['eq'] }) {
     g.clearRect(0, 0, w, h);
     if (!readBands(96, bands.current)) return;
     const grad = g.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, 'rgb(115 150 221 / 0.34)');
-    grad.addColorStop(1, 'rgb(115 150 221 / 0.03)');
+    grad.addColorStop(0, fade(palette().sage, 0.34));
+    grad.addColorStop(1, fade(palette().sage, 0.03));
     g.fillStyle = grad;
     g.beginPath();
     g.moveTo(0, h);
@@ -148,14 +149,14 @@ export function EqGraph({ eq }: { eq: Settings['eq'] }) {
   const shown = nodes.find((n) => n.id === (drag ?? hot));
 
   return (
-    <div className={cx('relative overflow-hidden rounded-xl bg-ink-900', !eq.on && 'opacity-45')}>
+    <div className={cx('relative overflow-hidden rounded-xl bg-obsidian-2', !eq.on && 'opacity-45')}>
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="relative block w-full touch-none select-none" role="group" aria-label="Equalizer curve">
         {[-12, -6, 0, 6, 12].map((d) => (
           <g key={d}>
-            <line x1="0" x2={W} y1={yOf(d)} y2={yOf(d)} stroke="#fff" strokeOpacity={d === 0 ? 0.14 : 0.05} />
+            <line x1="0" x2={W} y1={yOf(d)} y2={yOf(d)} className="stroke-fg" strokeOpacity={d === 0 ? 0.14 : 0.05} />
             {d !== 0 && (
-              <text x="6" y={yOf(d) - 4} fill="#9c98ae" fontSize="10" className="readout">
+              <text x="6" y={yOf(d) - 4} fontSize="10" className="readout fill-ink-3">
                 {signed(d)}
               </text>
             )}
@@ -163,14 +164,14 @@ export function EqGraph({ eq }: { eq: Settings['eq'] }) {
         ))}
         {[50, 100, 200, 500, 1000, 2000, 5000, 10000].map((f) => (
           <g key={f}>
-            <line x1={xOf(f)} x2={xOf(f)} y1="0" y2={H} stroke="#fff" strokeOpacity=".04" />
-            <text x={xOf(f) + 4} y={H - 6} fill="#9c98ae" fontSize="10" className="readout">
+            <line x1={xOf(f)} x2={xOf(f)} y1="0" y2={H} className="stroke-fg" strokeOpacity=".04" />
+            <text x={xOf(f) + 4} y={H - 6} fontSize="10" className="readout fill-ink-3">
               {f >= 1000 ? `${f / 1000}k` : f}
             </text>
           </g>
         ))}
-        <path d={`${path}L${W} ${H}L0 ${H}Z`} fill="#a591ff" fillOpacity=".07" />
-        <path d={path} fill="none" stroke="#a591ff" strokeWidth="2.2" />
+        <path d={`${path}L${W} ${H}L0 ${H}Z`} className="fill-accent" fillOpacity=".07" />
+        <path d={path} fill="none" className="stroke-accent" strokeWidth="2.2" />
         {nodes.map((n) => (
           <g
             key={n.id}
@@ -202,8 +203,7 @@ export function EqGraph({ eq }: { eq: Settings['eq'] }) {
                 width="10"
                 height="28"
                 rx="5"
-                fill={shown?.id === n.id ? '#f1eff8' : '#7396dd'}
-                stroke="#121118"
+                className={shown?.id === n.id ? 'fill-ink stroke-obsidian-2' : 'fill-sage stroke-obsidian-2'}
                 strokeWidth="2"
               />
             ) : (
@@ -211,18 +211,17 @@ export function EqGraph({ eq }: { eq: Settings['eq'] }) {
                 cx={n.x}
                 cy={n.y}
                 r={shown?.id === n.id ? 9 : 7}
-                fill={shown?.id === n.id ? '#f1eff8' : '#a591ff'}
-                stroke="#121118"
+                className={shown?.id === n.id ? 'fill-ink stroke-obsidian-2' : 'fill-accent stroke-obsidian-2'}
                 strokeWidth="2.5"
               />
             )}
           </g>
         ))}
       </svg>
-      <p className="pointer-events-none absolute top-2 right-3 text-xs text-mist-400" aria-live="off">
+      <p className="pointer-events-none absolute top-2 right-3 text-xs text-ink-3" aria-live="off">
         {shown ? (
           <>
-            {shown.label} <span className="readout ml-1 text-mist-50">{shown.text}</span>
+            {shown.label} <span className="readout ml-1 text-ink">{shown.text}</span>
           </>
         ) : (
           'Drag a point. Double-click to reset it.'

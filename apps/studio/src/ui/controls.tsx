@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { toggleTheme, useTheme } from './theme.ts';
 
 export const cx = (...xs: (string | false | null | undefined)[]) => xs.filter(Boolean).join(' ');
 
@@ -43,7 +44,7 @@ export function Slider(p: SliderProps) {
     <div className={p.className}>
       {!p.hideLabel && (
         <div className="flex items-baseline justify-between gap-3">
-          <label htmlFor={id} className="cursor-default truncate text-[13px] text-mist-200" title={p.hint}>
+          <label htmlFor={id} className="cursor-default truncate text-[13px] text-ink-2" title={p.hint}>
             {p.label}
           </label>
           <ValueField {...p} />
@@ -100,7 +101,7 @@ export function ValueField({
       aria-label={`${label}, exact value`}
       title="Click to type a value"
       className={cx(
-        'readout rounded-md border border-transparent bg-transparent px-1 text-right text-xs text-mist-50 hover:border-ink-600 focus:border-violet focus:bg-ink-950 focus:outline-none',
+        'readout rounded-md border border-transparent bg-transparent px-1 text-right text-xs text-ink hover:border-line-strong focus:border-accent focus:bg-obsidian focus:outline-none',
         className,
       )}
       style={{ width: `${Math.max(4, shown.length) + 1.6}ch` }}
@@ -142,18 +143,18 @@ export function Switch({
       aria-checked={on}
       aria-label={showLabel ? undefined : label}
       onClick={() => onChange(!on)}
-      className="group inline-flex min-h-6 shrink-0 items-center gap-2.5 text-[13px] text-mist-200"
+      className="group inline-flex min-h-6 shrink-0 items-center gap-2.5 text-[13px] text-ink-2"
     >
       {showLabel && <span>{label}</span>}
       <span
         className={cx(
           'relative h-5 w-9 rounded-full transition-colors duration-200',
-          on ? 'bg-iris shadow-[0_0_14px_-2px_rgb(165_145_255/0.6)]' : 'bg-ink-600 group-hover:bg-[#4b475e]',
+          on ? 'bg-accent-deep shadow-[0_0_14px_-2px_var(--glow)]' : 'bg-line-strong group-hover:bg-ink-3/50',
         )}
       >
         <span
           className={cx(
-            'absolute top-0.5 left-0.5 size-4 rounded-full bg-mist-50 transition-transform duration-200',
+            'absolute top-0.5 left-0.5 size-4 rounded-full bg-knob transition-transform duration-200',
             on && 'translate-x-4',
           )}
         />
@@ -180,7 +181,7 @@ export function Panel({
   return (
     <section className={cx('card p-5', on === false && 'is-off', className)} aria-label={title}>
       <header className="mb-4 flex min-h-7 items-center justify-between gap-3">
-        <h2 className="text-[15px] font-semibold text-mist-50">{title}</h2>
+        <h2 className="text-[15px] font-semibold text-ink">{title}</h2>
         <div className="flex items-center gap-3">
           {aside}
           {onToggle && <Switch on={!!on} onChange={onToggle} label={`${title} on`} />}
@@ -200,8 +201,8 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick:
       className={cx(
         'h-8 rounded-full border px-3 text-[13px] whitespace-nowrap transition-colors',
         active
-          ? 'border-violet/60 bg-violet/15 text-mist-50'
-          : 'border-white/8 bg-ink-800/70 text-mist-200 hover:border-white/20 hover:text-mist-50',
+          ? 'border-accent/60 bg-accent/15 text-ink'
+          : 'border-fg/8 bg-card-2/70 text-ink-2 hover:border-fg/20 hover:text-ink',
       )}
     >
       {children}
@@ -224,7 +225,7 @@ export function DeleteButton({ label, onDelete }: { label: string; onDelete: () 
       onClick={() => (armed ? onDelete() : setArmed(true))}
       className={cx(
         'h-9 rounded-lg px-2.5 text-[13px] transition-colors',
-        armed ? 'bg-rose/15 font-medium text-rose' : 'text-mist-400 hover:bg-white/5 hover:text-mist-50',
+        armed ? 'bg-rose/15 font-medium text-rose' : 'text-ink-3 hover:bg-fg/5 hover:text-ink',
       )}
     >
       {armed ? 'Delete for good?' : 'Delete'}
@@ -272,4 +273,14 @@ export function useCanvas() {
     return () => ro.disconnect();
   }, []);
   return { ref, size };
+}
+
+/** The portfolio's half-moon switch. One setting covers the whole site. */
+export function ThemeToggle({ className }: { className?: string }) {
+  const label = `Switch to ${useTheme() === 'dark' ? 'light' : 'dark'} mode`;
+  return (
+    <button type="button" onClick={toggleTheme} aria-label={label} title={label} className={cx('theme-toggle', className)}>
+      <span aria-hidden="true">◐</span>
+    </button>
+  );
 }

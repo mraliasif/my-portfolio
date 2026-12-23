@@ -27,19 +27,19 @@ function Choice<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[13px] text-mist-400">{legend}</legend>
+      <legend className="mb-1.5 text-[13px] text-ink-3">{legend}</legend>
       <div className="grid grid-cols-2 gap-2">
         {options.map((o) => (
           <label
             key={o.id}
             className={cx(
-              'cursor-pointer rounded-xl border px-3.5 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-violet',
-              value === o.id ? 'border-violet/60 bg-violet/12' : 'border-white/8 bg-ink-800/60 hover:border-white/20',
+              'cursor-pointer rounded-xl border px-3.5 py-2.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent',
+              value === o.id ? 'border-accent/60 bg-accent/12' : 'border-fg/8 bg-card-2/60 hover:border-fg/20',
             )}
           >
             <input type="radio" name={legend} className="sr-only" checked={value === o.id} onChange={() => onChange(o.id)} />
-            <span className="block text-sm font-medium text-mist-50">{o.label}</span>
-            <span className="block text-xs text-mist-400">{o.detail}</span>
+            <span className="block text-sm font-medium text-ink">{o.label}</span>
+            <span className="block text-xs text-ink-3">{o.detail}</span>
           </label>
         ))}
       </div>
@@ -82,11 +82,11 @@ export function ExportDialog() {
       onClose={closeExport}
       onClick={(e) => e.target === ref.current && closeExport()}
       aria-labelledby="export-title"
-      className="card m-auto w-[min(480px,calc(100vw-24px))] bg-ink-850 p-0 text-mist-200 shadow-2xl shadow-black/60"
+      className="card m-auto w-[min(480px,calc(100vw-24px))] bg-card p-0 text-ink-2 shadow-2xl shadow-black/60"
     >
       <div className="grid gap-5 p-6">
         <header className="flex items-center justify-between">
-          <h2 id="export-title" className="text-lg font-semibold text-mist-50">
+          <h2 id="export-title" className="text-lg font-semibold text-ink">
             {x.status === 'done' ? 'Your track is ready' : 'Export track'}
           </h2>
           <button type="button" className="icon-btn -mr-2" onClick={closeExport} aria-label="Close">
@@ -95,20 +95,20 @@ export function ExportDialog() {
         </header>
 
         <div>
-          <label htmlFor="export-name" className="mb-1.5 block text-[13px] text-mist-400">
+          <label htmlFor="export-name" className="mb-1.5 block text-[13px] text-ink-3">
             File name
           </label>
-          <div className="flex items-center rounded-xl border border-white/10 bg-ink-950 focus-within:border-violet">
+          <div className="flex items-center rounded-xl border border-fg/10 bg-obsidian focus-within:border-accent">
             <input
               id="export-name"
-              className="h-11 min-w-0 flex-1 bg-transparent px-3.5 text-mist-50 outline-none"
+              className="h-11 min-w-0 flex-1 bg-transparent px-3.5 text-ink outline-none"
               value={name}
               maxLength={140}
               disabled={busy}
               spellCheck={false}
               onChange={(e) => setName(e.target.value)}
             />
-            <span className="readout pr-3.5 text-xs text-mist-400">.{x.result?.format ?? format}</span>
+            <span className="readout pr-3.5 text-xs text-ink-3">.{x.result?.format ?? format}</span>
           </div>
         </div>
 
@@ -133,11 +133,11 @@ export function ExportDialog() {
               ]}
             />
             <div>
-              <p className="mb-1.5 text-[13px] text-mist-400">Included in the file</p>
+              <p className="mb-1.5 text-[13px] text-ink-3">Included in the file</p>
               {effects.length ? (
                 <ul className="flex flex-wrap gap-1.5">
                   {effects.map((e) => (
-                    <li key={e.label} className="rounded-full bg-ink-800 px-2.5 py-1 text-xs text-mist-200">
+                    <li key={e.label} className="rounded-full bg-card-2 px-2.5 py-1 text-xs text-ink-2">
                       {e.label}
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export function ExportDialog() {
               </p>
             )}
             <div className="flex items-center justify-between gap-4">
-              <p className="readout text-xs text-mist-400">
+              <p className="readout text-xs text-ink-3">
                 {clock(seconds)}, about {bytes(seconds * RATE[format][quality])}
               </p>
               <button type="button" className="btn btn-primary h-11 px-6" onClick={() => void startExport(format, quality, safeName(name))}>
@@ -165,17 +165,17 @@ export function ExportDialog() {
         {busy && (
           <div role="status">
             <div className="mb-2 flex items-baseline justify-between">
-              <p className="text-mist-50">{x.message}</p>
-              <p className="readout text-sm text-mist-50">{Math.round(x.progress * 100)}%</p>
+              <p className="text-ink">{x.message}</p>
+              <p className="readout text-sm text-ink">{Math.round(x.progress * 100)}%</p>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-ink-950">
+            <div className="h-2 overflow-hidden rounded-full bg-obsidian">
               <div
-                className="h-full rounded-full bg-linear-to-r from-dusk to-violet transition-[width] duration-150"
+                className="h-full rounded-full bg-linear-to-r from-sage to-accent transition-[width] duration-150"
                 style={{ width: `${x.progress * 100}%` }}
               />
             </div>
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-[13px] text-mist-400">
+              <p className="text-[13px] text-ink-3">
                 {left !== null ? `About ${Math.max(1, Math.round(left))} s left. ` : ''}You can close this and keep listening.
               </p>
               <button type="button" className="btn" onClick={cancelExport}>
@@ -187,11 +187,11 @@ export function ExportDialog() {
 
         {x.status === 'done' && x.result && (
           <>
-            <div className="flex items-center gap-3 rounded-xl bg-ink-900 px-4 py-3">
-              <CircleCheck size={20} className="shrink-0 text-violet" aria-hidden="true" />
+            <div className="flex items-center gap-3 rounded-xl bg-obsidian-2 px-4 py-3">
+              <CircleCheck size={20} className="shrink-0 text-accent" aria-hidden="true" />
               <div className="min-w-0">
-                <p className="truncate text-sm text-mist-50">{file}</p>
-                <p className="readout text-[11px] text-mist-400">
+                <p className="truncate text-sm text-ink">{file}</p>
+                <p className="readout text-[11px] text-ink-3">
                   {clock(x.result.duration)}, {bytes(x.result.blob.size)}
                 </p>
               </div>

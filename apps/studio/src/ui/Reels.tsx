@@ -38,10 +38,10 @@ export function Reels({ className, idle }: { className?: string; idle?: boolean 
 
   const hub = (
     <>
-      <circle r="8.5" fill="#cbc7da" />
-      <circle r="5.6" fill="#18171f" />
+      <circle r="8.5" className="fill-ink-2" />
+      <circle r="5.6" className="fill-card" />
       {[0, 60, 120, 180, 240, 300].map((a) => (
-        <rect key={a} x="-1" y="-6.6" width="2" height="3.4" rx=".6" fill="#cbc7da" transform={`rotate(${a})`} />
+        <rect key={a} x="-1" y="-6.6" width="2" height="3.4" rx=".6" className="fill-ink-2" transform={`rotate(${a})`} />
       ))}
     </>
   );
@@ -52,15 +52,15 @@ export function Reels({ className, idle }: { className?: string; idle?: boolean 
           <rect x="1" y="1" width="142" height="62" rx="12" />
         </clipPath>
         <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity=".09" />
-          <stop offset=".45" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: 'var(--color-fg)' }} stopOpacity=".09" />
+          <stop offset=".45" style={{ stopColor: 'var(--color-fg)' }} stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="142" height="62" rx="12" fill="#0f0e14" stroke="#2c2a38" />
+      <rect x="1" y="1" width="142" height="62" rx="12" className="fill-obsidian-2 stroke-line" />
       <g clipPath="url(#deck)">
-        <circle ref={tapeL} cx="36" cy="32" r={R_MAX} fill="#352d5c" stroke="#5a4aa5" strokeWidth=".8" />
-        <circle ref={tapeR} cx="108" cy="32" r={R_MIN} fill="#352d5c" stroke="#5a4aa5" strokeWidth=".8" />
-        <path d="M8 60H136" stroke="#5a4aa5" strokeWidth="1.4" />
+        <circle ref={tapeL} cx="36" cy="32" r={R_MAX} className="fill-tape stroke-tape-edge" strokeWidth=".8" />
+        <circle ref={tapeR} cx="108" cy="32" r={R_MIN} className="fill-tape stroke-tape-edge" strokeWidth=".8" />
+        <path d="M8 60H136" className="stroke-tape-edge" strokeWidth="1.4" />
         <g ref={hubL} transform="translate(36 32)">
           {hub}
         </g>

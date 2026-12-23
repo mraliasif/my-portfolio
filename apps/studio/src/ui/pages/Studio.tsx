@@ -29,7 +29,7 @@ export function Studio() {
   if (!track)
     return (
       <div className="mx-auto max-w-3xl">
-        <h1 className="mb-6 text-2xl font-semibold text-mist-50">My Studio</h1>
+        <h1 className="mb-6 text-2xl font-semibold text-ink">My Studio</h1>
         <Dropzone />
       </div>
     );
@@ -44,7 +44,7 @@ function Title({ track }: { track: Track }) {
       <input
         aria-label="Track title"
         title="Click to rename"
-        className="-ml-2 block w-full truncate rounded-lg border border-transparent bg-transparent px-2 text-xl font-semibold text-mist-50 hover:border-ink-600 focus:border-violet focus:outline-none sm:text-2xl"
+        className="-ml-2 block w-full truncate rounded-lg border border-transparent bg-transparent px-2 text-xl font-semibold text-ink hover:border-line-strong focus:border-accent focus:outline-none sm:text-2xl"
         value={draft ?? p.title}
         spellCheck={false}
         onChange={(e) => setDraft(e.target.value)}
@@ -56,9 +56,9 @@ function Title({ track }: { track: Track }) {
           if (e.key === 'Enter') e.currentTarget.blur();
         }}
       />
-      <p className="mt-0.5 truncate text-[13px] text-mist-400">
-        {p.fileName} <span className="mx-1 text-ink-600">/</span> {clock(p.duration)}{' '}
-        <span className="mx-1 text-ink-600">/</span> {bytes(p.fileSize)}
+      <p className="mt-0.5 truncate text-[13px] text-ink-3">
+        {p.fileName} <span className="mx-1 text-line-strong">/</span> {clock(p.duration)}{' '}
+        <span className="mx-1 text-line-strong">/</span> {bytes(p.fileSize)}
       </p>
     </div>
   );
@@ -102,7 +102,7 @@ function Editor({ track }: { track: Track }) {
 
       <section className="card p-4" aria-label="Waveform">
         <Waveform track={track} />
-        <div className="mt-3 border-t border-white/5 pt-3">
+        <div className="mt-3 border-t border-fg/5 pt-3">
           <Analyser />
         </div>
       </section>
@@ -110,28 +110,28 @@ function Editor({ track }: { track: Track }) {
       <div className="flex min-h-8 flex-wrap items-center gap-1.5" aria-label="Active effects" role="group">
         <CompareToggle className="mr-1 lg:hidden" />
         {compare ? (
-          <p className="text-[13px] text-mist-400">Hearing the original. Switch to Edited to hear your changes.</p>
+          <p className="text-[13px] text-ink-3">Hearing the original. Switch to Edited to hear your changes.</p>
         ) : active.length ? (
           active.map((e) => (
             <button
               key={e.label}
               type="button"
               onClick={() => setTab(e.key)}
-              className="flex h-7 items-center gap-2 rounded-full bg-violet/12 px-2.5 text-xs text-mist-50 transition-colors hover:bg-violet/22"
+              className="flex h-7 items-center gap-2 rounded-full bg-accent/12 px-2.5 text-xs text-ink transition-colors hover:bg-accent/22"
             >
-              <span className="size-1.5 rounded-full bg-violet shadow-[0_0_8px_1px_rgb(165_145_255/0.8)]" />
+              <span className="size-1.5 rounded-full bg-accent shadow-[0_0_8px_1px_var(--glow)]" />
               {e.label}
             </button>
           ))
         ) : (
-          <p className="text-[13px] text-mist-400">No effects yet. Start with a preset, or move any slider.</p>
+          <p className="text-[13px] text-ink-3">No effects yet. Start with a preset, or move any slider.</p>
         )}
       </div>
 
       <PresetStrip />
 
       <div
-        className="strip sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto bg-ink-950/92 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden"
+        className="strip sticky top-0 z-20 -mx-4 flex gap-1 overflow-x-auto bg-obsidian/92 px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden"
         role="tablist"
         aria-label="Editing panels"
       >
@@ -183,11 +183,11 @@ function TabButton({ label, on, busy, onClick }: { label: string; on: boolean; b
       onClick={onClick}
       className={cx(
         'flex h-9 shrink-0 items-center gap-2 rounded-[10px] px-3.5 text-[13px] font-medium transition-colors',
-        on ? 'bg-ink-700 text-mist-50' : 'text-mist-400 hover:bg-white/5 hover:text-mist-50',
+        on ? 'bg-line text-ink' : 'text-ink-3 hover:bg-fg/5 hover:text-ink',
       )}
     >
       {label}
-      {busy && <span className="size-1.5 rounded-full bg-violet" aria-label="active" />}
+      {busy && <span className="size-1.5 rounded-full bg-accent" aria-label="active" />}
     </button>
   );
 }
@@ -197,7 +197,7 @@ function PresetStrip() {
   return (
     <section aria-label="Presets">
       <div className="mb-2 flex items-center justify-between">
-        <h2 className="text-[15px] font-semibold text-mist-50">Presets</h2>
+        <h2 className="text-[15px] font-semibold text-ink">Presets</h2>
         <SavePreset />
       </div>
       <div className="strip -mx-4 flex snap-x scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0">
@@ -216,7 +216,7 @@ export function SavePreset() {
   const [name, setName] = useState<string | null>(null);
   if (name === null)
     return (
-      <button type="button" className="h-8 rounded-lg px-2 text-[13px] text-violet hover:bg-violet/10" onClick={() => setName('')}>
+      <button type="button" className="h-8 rounded-lg px-2 text-[13px] text-accent hover:bg-accent/10" onClick={() => setName('')}>
         Save current settings
       </button>
     );
@@ -238,7 +238,7 @@ export function SavePreset() {
         aria-label="Preset name"
         onChange={(e) => setName(e.target.value)}
         onKeyDown={(e) => e.key === 'Escape' && setName(null)}
-        className="h-8 w-40 rounded-lg border border-white/12 bg-ink-950 px-2.5 text-[13px] text-mist-50 placeholder:text-mist-400 focus:border-violet focus:outline-none"
+        className="h-8 w-40 rounded-lg border border-fg/12 bg-obsidian px-2.5 text-[13px] text-ink placeholder:text-ink-3 focus:border-accent focus:outline-none"
       />
       <button type="submit" className="btn h-8 px-3 text-[13px]" disabled={!name.trim()}>
         Save preset

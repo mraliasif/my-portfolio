@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/studio/:view(my-studio|presets|ambient-sounds|my-creations)",
+      "destination": "/studio/index.html"
+    }
+  ]
+}

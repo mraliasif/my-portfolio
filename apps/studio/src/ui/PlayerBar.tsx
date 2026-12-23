@@ -9,7 +9,7 @@ export function CompareToggle({ className }: { className?: string }) {
   const compare = useStudio((s) => s.compare);
   const off = useStudio((s) => !s.track);
   return (
-    <div className={cx('flex rounded-[10px] bg-ink-900 p-0.5', className)} role="group" aria-label="Compare with the original">
+    <div className={cx('flex rounded-[10px] bg-obsidian-2 p-0.5', className)} role="group" aria-label="Compare with the original">
       {([true, false] as const).map((v) => (
         <button
           key={String(v)}
@@ -19,7 +19,7 @@ export function CompareToggle({ className }: { className?: string }) {
           onClick={() => setCompare(v)}
           className={cx(
             'h-8 rounded-lg px-3 text-[13px] transition-colors disabled:opacity-40',
-            compare === v ? (v ? 'bg-ink-600 text-mist-50' : 'bg-violet/25 text-mist-50') : 'text-mist-400 hover:text-mist-50',
+            compare === v ? (v ? 'bg-line-strong text-ink' : 'bg-accent/25 text-ink') : 'text-ink-3 hover:text-ink',
           )}
         >
           {v ? 'Original' : 'Edited'}
@@ -59,19 +59,19 @@ export function PlayerBar() {
   const Vol = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
   return (
     <div
-      className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 border-t border-white/[0.07] bg-ink-900/92 backdrop-blur-xl lg:bottom-0"
+      className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 border-t border-fg/[0.07] bg-obsidian-2/92 backdrop-blur-xl lg:bottom-0"
       role="region"
       aria-label="Player"
     >
       <div className="mx-auto grid grid-cols-[auto_1fr] items-center gap-x-4 px-4 py-2 sm:px-6 lg:h-[76px] lg:grid-cols-[150px_1fr_auto] lg:gap-x-5 xl:grid-cols-[minmax(180px,260px)_1fr_auto] xl:gap-x-8 lg:py-0">
         <div className="hidden min-w-0 lg:block">
-          <p className="truncate text-sm font-medium text-mist-50">{track ? track.project.title : 'No track loaded'}</p>
+          <p className="truncate text-sm font-medium text-ink">{track ? track.project.title : 'No track loaded'}</p>
           {heard ? (
-            <button type="button" className="text-xs text-dusk underline-offset-2 hover:underline" onClick={stopAuditions}>
+            <button type="button" className="text-xs text-sage underline-offset-2 hover:underline" onClick={stopAuditions}>
               Stop {heard} ambient {heard === 1 ? 'preview' : 'previews'}
             </button>
           ) : (
-            <p className="truncate text-xs text-mist-400">{track ? track.project.fileName : 'Add a song to start'}</p>
+            <p className="truncate text-xs text-ink-3">{track ? track.project.fileName : 'Add a song to start'}</p>
           )}
         </div>
 
@@ -90,7 +90,7 @@ export function PlayerBar() {
             <PlayButton playing={playing} disabled={!track} />
             <button
               type="button"
-              className={cx('icon-btn', repeat && 'text-violet')}
+              className={cx('icon-btn', repeat && 'text-accent')}
               onClick={() => setRepeat(!repeat)}
               aria-pressed={repeat}
               aria-label="Repeat track"
@@ -98,7 +98,7 @@ export function PlayerBar() {
               <Repeat size={16} />
             </button>
           </div>
-          <span ref={now} className="readout w-11 text-right text-xs text-mist-50">
+          <span ref={now} className="readout w-11 text-right text-xs text-ink">
             0:00
           </span>
           <input
@@ -114,7 +114,7 @@ export function PlayerBar() {
             aria-label="Track progress"
             onChange={(e) => seek((Number(e.target.value) / 1000) * frames)}
           />
-          <span ref={total} className="readout w-11 text-xs text-mist-400">
+          <span ref={total} className="readout w-11 text-xs text-ink-3">
             0:00
           </span>
         </div>
@@ -157,7 +157,7 @@ function PlayButton({ playing, disabled }: { playing: boolean; disabled: boolean
       onClick={() => void togglePlay()}
       disabled={disabled}
       aria-label={playing ? 'Pause' : 'Play'}
-      className="grid size-11 shrink-0 place-items-center rounded-full bg-mist-50 text-ink-950 transition-transform duration-150 hover:scale-105 disabled:opacity-35 disabled:hover:scale-100"
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-obsidian transition-transform duration-150 hover:scale-105 disabled:opacity-35 disabled:hover:scale-100"
     >
       {playing ? <Pause size={19} fill="currentColor" strokeWidth={1} /> : <Play size={19} fill="currentColor" className="translate-x-px" />}
     </button>
