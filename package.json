@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:studio": "npm --prefix apps/studio run build -- --base /studio/ --outDir ../../public/studio --emptyOutDir",
     "lint": "eslint .",
     "format": "prettier --write .",
     "preview": "vite preview"

@@ -1,0 +1,3 @@
+# The studio is its own project with its own style; public/studio is its build output.
+apps/studio
+public/studio

@@ -1,0 +1,10 @@
+# Apache / cPanel hosting. Applies to this folder only.
+<IfModule mod_headers.c>
+  Header set Cross-Origin-Opener-Policy "same-origin"
+  Header set Cross-Origin-Embedder-Policy "require-corp"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
